@@ -9,7 +9,11 @@ case "$loader" in
 esac
 
 export SDL_VIDEO_DRIVER=x11 LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe
-export VK_DRIVER_FILES=${VK_DRIVER_FILES:-/usr/share/vulkan/icd.d/lvp_icd.x86_64.json}
+# Mesa changed the manifest filename in a Noble point update.
+if [[ -z "${VK_DRIVER_FILES:-}" ]]; then
+  VK_DRIVER_FILES=$(dpkg-query -L mesa-vulkan-drivers | awk '/\/lvp_icd([.][^/]*)?[.]json$/ && !found { print; found=1 }')
+fi
+export VK_DRIVER_FILES
 unset VK_ICD_FILENAMES
 
 test -r "$VK_DRIVER_FILES" || { echo "Mesa Lavapipe ICD not found: $VK_DRIVER_FILES" >&2; exit 1; }
