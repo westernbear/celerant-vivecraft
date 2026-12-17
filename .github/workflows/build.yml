@@ -56,12 +56,14 @@ jobs:
             -PlocalMcgltfApi="$LOCAL_MCGLTF_API" \
             -PlocalMcgltfCommon="$LOCAL_MCGLTF_COMMON" \
             -PlocalMcgltfFabric="$LOCAL_MCGLTF_FABRIC"
+      - name: Install Xvfb and the Mesa Vulkan software driver
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth libvulkan1 mesa-vulkan-drivers vulkan-tools
       - name: Run Fabric client game test
         timeout-minutes: 20
-        env:
-          LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
-          xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew :fabric:runClientGameTest --no-daemon --stacktrace \
+          bash .github/scripts/run-client-gametest.sh fabric \
             -PlocalMcgltfApi="$LOCAL_MCGLTF_API" \
             -PlocalMcgltfCommon="$LOCAL_MCGLTF_COMMON" \
             -PlocalMcgltfFabric="$LOCAL_MCGLTF_FABRIC"
@@ -99,12 +101,14 @@ jobs:
             -PlocalMcgltfCommon="$LOCAL_MCGLTF_COMMON" \
             -PlocalMcgltfNeoForge="$LOCAL_MCGLTF_NEOFORGE" \
             -PirisRuntime=true
+      - name: Install Xvfb and the Mesa Vulkan software driver
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb xauth libvulkan1 mesa-vulkan-drivers vulkan-tools
       - name: Run NeoForge client game test
         timeout-minutes: 20
-        env:
-          LIBGL_ALWAYS_SOFTWARE: "1"
         run: |
-          xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew :neoforge:runClientGameTest --no-daemon --stacktrace \
+          bash .github/scripts/run-client-gametest.sh neoforge \
             -PlocalMcgltfApi="$LOCAL_MCGLTF_API" \
             -PlocalMcgltfCommon="$LOCAL_MCGLTF_COMMON" \
             -PlocalMcgltfNeoForge="$LOCAL_MCGLTF_NEOFORGE" \

@@ -60,6 +60,12 @@ fabricApi {
 tasks.named('runClientGameTest') {
 	dependsOn tasks.named('prepareIrisGameTest')
 	jvmArgs '-Dfabric.noGui=true'
+	def ciBackend = providers.gradleProperty('ciGraphicsBackend')
+	if (ciBackend.isPresent()) {
+		// CI already owns the Xvfb display used for the Vulkan preflight.
+		useXvfb.set(false)
+		args '--graphicsBackend', ciBackend.get()
+	}
 }
 
 loom {

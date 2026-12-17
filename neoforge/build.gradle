@@ -53,6 +53,11 @@ neoForge {
 		clientGameTest {
 			client()
 			gameDirectory = layout.projectDirectory.dir('runs/clientGameTest').asFile
+			def ciBackend = providers.gradleProperty('ciGraphicsBackend')
+			if (ciBackend.isPresent()) {
+				programArgument('--graphicsBackend')
+				programArgument(ciBackend.get())
+			}
 		}
 	}
 	mods {
