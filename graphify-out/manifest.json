@@ -1,0 +1,1226 @@
+{
+  ".github/scripts/fetch-mcgltf.sh": {
+    "mtime": 1796959509.2249618,
+    "seen": 1797295437.1199346,
+    "ast_hash": "1efdc1a8678abe4448f2bda8e4f9433b",
+    "semantic_hash": "1efdc1a8678abe4448f2bda8e4f9433b"
+  },
+  ".github/workflows/build.yml": {
+    "mtime": 1796194900.5952244,
+    "seen": 1797295437.119936,
+    "ast_hash": "3d26763f3ae998883ca847540d6ae615",
+    "semantic_hash": "3d26763f3ae998883ca847540d6ae615"
+  },
+  ".github/workflows/release.yml": {
+    "mtime": 1796706566.4710774,
+    "seen": 1797295437.1199374,
+    "ast_hash": "21797acc48220803d8410c37c193acdd",
+    "semantic_hash": "21797acc48220803d8410c37c193acdd"
+  },
+  "api/build.gradle": {
+    "mtime": 1797294296.7723703,
+    "seen": 1797295437.1199389,
+    "ast_hash": "bb9b76353334de18e0402d0fb8a3bac2",
+    "semantic_hash": "bb9b76353334de18e0402d0fb8a3bac2"
+  },
+  "api/src/main/java/io/github/westernbear/celerant/api/AvatarLifecycleListener.java": {
+    "mtime": 1794470324.995287,
+    "seen": 1797295437.1199405,
+    "ast_hash": "d13890f6e1b8c12bf76d45cba6b62817",
+    "semantic_hash": "d13890f6e1b8c12bf76d45cba6b62817"
+  },
+  "api/src/main/java/io/github/westernbear/celerant/api/CelerantApi.java": {
+    "mtime": 1797294142.2966228,
+    "seen": 1797295437.119942,
+    "ast_hash": "6981387b525d230881d1937656f045dc",
+    "semantic_hash": "6981387b525d230881d1937656f045dc"
+  },
+  "api/src/main/java/io/github/westernbear/celerant/api/VrmAvatarHandle.java": {
+    "mtime": 1797294142.2966228,
+    "seen": 1797295437.1199434,
+    "ast_hash": "c9c2a0abd9cf56bb55db08bdf4653a59",
+    "semantic_hash": "c9c2a0abd9cf56bb55db08bdf4653a59"
+  },
+  "api/src/main/java/io/github/westernbear/celerant/loco/LocoParams.java": {
+    "mtime": 1794470324.995287,
+    "seen": 1797295437.1199448,
+    "ast_hash": "e09dbc7fdc434d095394e4d2d44c921f",
+    "semantic_hash": "e09dbc7fdc434d095394e4d2d44c921f"
+  },
+  "build-logic/build.gradle": {
+    "mtime": 1797294425.64269,
+    "seen": 1797295437.119946,
+    "ast_hash": "0ed54569c3e8a47d431eafa0911beaba",
+    "semantic_hash": "0ed54569c3e8a47d431eafa0911beaba"
+  },
+  "build-logic/src/main/groovy/multiloader-common.gradle": {
+    "mtime": 1797294992.9655597,
+    "seen": 1797295437.1199474,
+    "ast_hash": "a863115c476f3da314e5540cdbbbcf23",
+    "semantic_hash": "a863115c476f3da314e5540cdbbbcf23"
+  },
+  "build-logic/src/main/groovy/multiloader-loader.gradle": {
+    "mtime": 1797294281.7680445,
+    "seen": 1797295437.1199493,
+    "ast_hash": "1dd1c5854d4e7a4c6d3c4221120f525f",
+    "semantic_hash": "1dd1c5854d4e7a4c6d3c4221120f525f"
+  },
+  "build.gradle": {
+    "mtime": 1797294404.6958578,
+    "seen": 1797295437.1199524,
+    "ast_hash": "1bfb3b2f683f4eda63b34a0835c46602",
+    "semantic_hash": "1bfb3b2f683f4eda63b34a0835c46602"
+  },
+  "celerant-paper/build.gradle": {
+    "mtime": 1796963177.4468,
+    "seen": 1797295437.1199539,
+    "ast_hash": "11d19d5bb9284b30d2c92ff9b387a6a5",
+    "semantic_hash": "11d19d5bb9284b30d2c92ff9b387a6a5"
+  },
+  "celerant-paper/settings.gradle": {
+    "mtime": 1794459934.1486602,
+    "seen": 1797295437.1199553,
+    "ast_hash": "1397b8cdd143966442ddae093c818c54",
+    "semantic_hash": "1397b8cdd143966442ddae093c818c54"
+  },
+  "celerant-paper/src/main/java/io/github/westernbear/celerant/paper/CelerantPaperPlugin.java": {
+    "mtime": 1796963188.0543613,
+    "seen": 1797295437.1199567,
+    "ast_hash": "da965208e6dfe73d93182dcf81d41c82",
+    "semantic_hash": "da965208e6dfe73d93182dcf81d41c82"
+  },
+  "celerant-paper/src/main/resources/plugin.yml": {
+    "mtime": 1796963182.7690816,
+    "seen": 1797295437.1199582,
+    "ast_hash": "8555b06b9d950eed50e0eebc46b84f38",
+    "semantic_hash": "8555b06b9d950eed50e0eebc46b84f38"
+  },
+  "common/build.gradle": {
+    "mtime": 1797294992.9655597,
+    "seen": 1797295437.1199598,
+    "ast_hash": "2b1ea1213a7ec8a3483fc0e88848a9c2",
+    "semantic_hash": "2b1ea1213a7ec8a3483fc0e88848a9c2"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/Celerant.java": {
+    "mtime": 1794470324.997287,
+    "seen": 1797295437.119961,
+    "ast_hash": "5fa6927c696bced1f5880dd1ddf5e79c",
+    "semantic_hash": "5fa6927c696bced1f5880dd1ddf5e79c"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/api/CelerantApiImpl.java": {
+    "mtime": 1797294938.7049298,
+    "seen": 1797295437.1199625,
+    "ast_hash": "75468cd8606427afe797218cc549cc05",
+    "semantic_hash": "75468cd8606427afe797218cc549cc05"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/AvatarHandCancelProbe.java": {
+    "mtime": 1794470324.997287,
+    "seen": 1797295437.119964,
+    "ast_hash": "bc26dff60a4466b967bb93a9738740df",
+    "semantic_hash": "bc26dff60a4466b967bb93a9738740df"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/RadialMenuActions.java": {
+    "mtime": 1794470324.997287,
+    "seen": 1797295437.1199691,
+    "ast_hash": "1b35c48846672db1bda2073aff0bca2a",
+    "semantic_hash": "1b35c48846672db1bda2073aff0bca2a"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/VrmRig.java": {
+    "mtime": 1797294905.2450716,
+    "seen": 1797295437.119972,
+    "ast_hash": "f026913af70edab052a8d34057965645",
+    "semantic_hash": "f026913af70edab052a8d34057965645"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/VrmRuntime.java": {
+    "mtime": 1797301574.7840765,
+    "seen": 1797301955.7101886,
+    "ast_hash": "6842bf59e503b975f3dd8a67237d260f",
+    "semantic_hash": ""
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/net/CelerantChannels.java": {
+    "mtime": 1797293896.2151492,
+    "seen": 1797295437.119982,
+    "ast_hash": "edff796a4d480c8695c51afb0213f9a2",
+    "semantic_hash": "edff796a4d480c8695c51afb0213f9a2"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/net/CelerantNetworking.java": {
+    "mtime": 1797294983.5127537,
+    "seen": 1797295437.1199837,
+    "ast_hash": "daa5006e21690315e15c2199cbd708ac",
+    "semantic_hash": "daa5006e21690315e15c2199cbd708ac"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/physics/BoneClothGraph.java": {
+    "mtime": 1797294946.939633,
+    "seen": 1797295437.1199849,
+    "ast_hash": "9ba9e247207c2bcb9b979c8c5aa42191",
+    "semantic_hash": "9ba9e247207c2bcb9b979c8c5aa42191"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/physics/BoneClothSimulator.java": {
+    "mtime": 1797294105.8093405,
+    "seen": 1797295437.1199865,
+    "ast_hash": "8638607e977dd7ee92e572ab905c2e17",
+    "semantic_hash": "8638607e977dd7ee92e572ab905c2e17"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/physics/SpringBoneCollider.java": {
+    "mtime": 1797294114.704142,
+    "seen": 1797295437.1199877,
+    "ast_hash": "2ef21853cc12ff31d3f11ae69388f5e7",
+    "semantic_hash": "2ef21853cc12ff31d3f11ae69388f5e7"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/physics/VrmSpringBoneParser.java": {
+    "mtime": 1797294938.7049298,
+    "seen": 1797295437.1199899,
+    "ast_hash": "286f3d60d881bcaf5366efababbfb4ca",
+    "semantic_hash": "286f3d60d881bcaf5366efababbfb4ca"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/remote/RemoteAvatarManager.java": {
+    "mtime": 1797294938.7029297,
+    "seen": 1797295437.119991,
+    "ast_hash": "bb83cda183e44430bb765c5df08c1bf3",
+    "semantic_hash": "bb83cda183e44430bb765c5df08c1bf3"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/remote/RemoteLocoApplicator.java": {
+    "mtime": 1797294946.9456334,
+    "seen": 1797295437.1199923,
+    "ast_hash": "e5e7399eb1752bc81ec92539d55e6c51",
+    "semantic_hash": "e5e7399eb1752bc81ec92539d55e6c51"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/toon/ToonShader.java": {
+    "mtime": 1797300294.3587778,
+    "seen": 1797301283.143743,
+    "ast_hash": "b0f680f02b5b1c164e7e3b9a97b13ef0",
+    "semantic_hash": ""
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/ui/RadialMenuScreen.java": {
+    "mtime": 1796959619.1373506,
+    "seen": 1797295437.1199982,
+    "ast_hash": "724c95f948bb37c37daca9223b6a139b",
+    "semantic_hash": "724c95f948bb37c37daca9223b6a139b"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/loco/LocoClipCatalog.java": {
+    "mtime": 1797294946.9296322,
+    "seen": 1797295437.1199994,
+    "ast_hash": "687fc4f53fa32c768dd3a537699fb441",
+    "semantic_hash": "687fc4f53fa32c768dd3a537699fb441"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/loco/LocoLayerMixer.java": {
+    "mtime": 1794470324.9992871,
+    "seen": 1797295437.1200008,
+    "ast_hash": "2389bab7b854f8d871dcd0dc89b61256",
+    "semantic_hash": "2389bab7b854f8d871dcd0dc89b61256"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/loco/LocoParamExtractor.java": {
+    "mtime": 1797294142.2966228,
+    "seen": 1797295437.120002,
+    "ast_hash": "3982d0ba5d952907cabbbbf2df4e2f4c",
+    "semantic_hash": "3982d0ba5d952907cabbbbf2df4e2f4c"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/loco/VrmLocomotion.java": {
+    "mtime": 1797294114.7241437,
+    "seen": 1797295437.1200032,
+    "ast_hash": "559d02a8442ebbc656150587f05535e0",
+    "semantic_hash": "559d02a8442ebbc656150587f05535e0"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/platform/LevelRenderBridge.java": {
+    "mtime": 1797294142.2966228,
+    "seen": 1797295437.120005,
+    "ast_hash": "9fb9708d86ad5b51b57d6c3dea030542",
+    "semantic_hash": "9fb9708d86ad5b51b57d6c3dea030542"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/platform/Services.java": {
+    "mtime": 1794470325.0002873,
+    "seen": 1797295437.120006,
+    "ast_hash": "dc3dfb37aafeda50ea5b46cffa9be669",
+    "semantic_hash": "dc3dfb37aafeda50ea5b46cffa9be669"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/platform/services/ICelerantPlatformHelper.java": {
+    "mtime": 1797294992.9615595,
+    "seen": 1797295437.1200075,
+    "ast_hash": "992bbd1a13fa9f96bf4fb6861bc62671",
+    "semantic_hash": "992bbd1a13fa9f96bf4fb6861bc62671"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/secure/AvatarEnvelope.java": {
+    "mtime": 1797294142.2966228,
+    "seen": 1797295437.120009,
+    "ast_hash": "a2801dbf34b4039a505365d055d214c9",
+    "semantic_hash": "a2801dbf34b4039a505365d055d214c9"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/secure/BinaryScrambler.java": {
+    "mtime": 1797294105.7753375,
+    "seen": 1797295437.1200118,
+    "ast_hash": "cf703d58c06651abc118c309acf69eb0",
+    "semantic_hash": "cf703d58c06651abc118c309acf69eb0"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/secure/EncryptedAvatarCache.java": {
+    "mtime": 1797294105.7753375,
+    "seen": 1797295437.120013,
+    "ast_hash": "43996c6ce8c03f808d11757bd725136a",
+    "semantic_hash": "43996c6ce8c03f808d11757bd725136a"
+  },
+  "common/src/main/resources/assets/celerant/lang/en_us.json": {
+    "mtime": 1794470325.0002873,
+    "seen": 1797295437.1200144,
+    "ast_hash": "8bd6a93bbd325c61bda0edaf3fb5bf80",
+    "semantic_hash": "8bd6a93bbd325c61bda0edaf3fb5bf80"
+  },
+  "common/src/main/resources/assets/celerant/lang/ko_kr.json": {
+    "mtime": 1794470325.0002873,
+    "seen": 1797295437.1200159,
+    "ast_hash": "a481da0f775eacaf89d367d4668a1793",
+    "semantic_hash": "a481da0f775eacaf89d367d4668a1793"
+  },
+  "common/src/test/java/io/github/westernbear/celerant/LangParityTest.java": {
+    "mtime": 1794470325.0012872,
+    "seen": 1797295437.120017,
+    "ast_hash": "fcc331d1aa9b68b8ccc22c70eebeebae",
+    "semantic_hash": "fcc331d1aa9b68b8ccc22c70eebeebae"
+  },
+  "common/src/test/java/io/github/westernbear/celerant/loco/LocoTests.java": {
+    "mtime": 1797294961.0358362,
+    "seen": 1797295437.1200247,
+    "ast_hash": "52532c03c064ccca6aca8df485e26e7f",
+    "semantic_hash": "52532c03c064ccca6aca8df485e26e7f"
+  },
+  "common/src/test/java/io/github/westernbear/celerant/secure/SecureRoundTripTest.java": {
+    "mtime": 1797294184.878435,
+    "seen": 1797295437.1200259,
+    "ast_hash": "7576b9fb59da00cd6fef53d02c2c5d46",
+    "semantic_hash": "7576b9fb59da00cd6fef53d02c2c5d46"
+  },
+  "docs/examples/sendagaya-shino/Sendagaya_Shino.vrm.toon.json": {
+    "mtime": 1796813485.4574323,
+    "seen": 1797295437.1200273,
+    "ast_hash": "457292f044a65bb98523a0a9dc9fd162",
+    "semantic_hash": "457292f044a65bb98523a0a9dc9fd162"
+  },
+  "docs/examples/sendagaya-shino/generate_toon_assets.py": {
+    "mtime": 1794459934.1516602,
+    "seen": 1797295437.120029,
+    "ast_hash": "3f94c41a6d7ef424a6bddcf8c89e5068",
+    "semantic_hash": "3f94c41a6d7ef424a6bddcf8c89e5068"
+  },
+  "docs/examples/sendagaya-shino/verify_toon_assets.py": {
+    "mtime": 1797294996.83889,
+    "seen": 1797295437.1200302,
+    "ast_hash": "a06b446b11969e4389c3c9e2b8f55d8d",
+    "semantic_hash": "a06b446b11969e4389c3c9e2b8f55d8d"
+  },
+  "fabric/build.gradle": {
+    "mtime": 1797294992.9765608,
+    "seen": 1797295437.1200318,
+    "ast_hash": "c6b6706b1c858cab564a94967de303ad",
+    "semantic_hash": "c6b6706b1c858cab564a94967de303ad"
+  },
+  "fabric/src/gametest/java/io/github/westernbear/celerant/client/CelerantFabricClientGameTest.java": {
+    "mtime": 1797294946.927632,
+    "seen": 1797295437.1200333,
+    "ast_hash": "cb8f9bd2b29e6e5ad606b131fad563d1",
+    "semantic_hash": "cb8f9bd2b29e6e5ad606b131fad563d1"
+  },
+  "fabric/src/gametest/java/io/github/westernbear/celerant/client/PresentedWindowCapture.java": {
+    "mtime": 1794470325.0042875,
+    "seen": 1797295437.1200345,
+    "ast_hash": "dbf3cfe7d850813eb726b580a7c3333c",
+    "semantic_hash": "dbf3cfe7d850813eb726b580a7c3333c"
+  },
+  "fabric/src/gametest/java/io/github/westernbear/celerant/client/mixin/InputConstantsGameTestMixin.java": {
+    "mtime": 1794470325.0042875,
+    "seen": 1797295437.1200361,
+    "ast_hash": "2459fdf47e75f3428ed335ac1d3ed548",
+    "semantic_hash": "2459fdf47e75f3428ed335ac1d3ed548"
+  },
+  "fabric/src/gametest/java/io/github/westernbear/celerant/client/mixin/TinyFdGameTestMixin.java": {
+    "mtime": 1797293360.1135178,
+    "seen": 1797295437.1200373,
+    "ast_hash": "b88679ff2527f22e1d3950fe19b2d81b",
+    "semantic_hash": "b88679ff2527f22e1d3950fe19b2d81b"
+  },
+  "fabric/src/gametest/resources/celerant.gametest.mixins.json": {
+    "mtime": 1794470325.0042875,
+    "seen": 1797295437.1200387,
+    "ast_hash": "7264014843ed02c4a690fa10d40b415a",
+    "semantic_hash": "7264014843ed02c4a690fa10d40b415a"
+  },
+  "fabric/src/gametest/resources/fabric.mod.json": {
+    "mtime": 1796960098.9525797,
+    "seen": 1797295437.12004,
+    "ast_hash": "baa6f0796039297c67457fb545ef10a3",
+    "semantic_hash": "baa6f0796039297c67457fb545ef10a3"
+  },
+  "fabric/src/main/java/io/github/westernbear/celerant/client/CelerantFabricClient.java": {
+    "mtime": 1797293874.6941397,
+    "seen": 1797295437.1200414,
+    "ast_hash": "3a75ff8cd535f9772df7e45323377d5d",
+    "semantic_hash": "3a75ff8cd535f9772df7e45323377d5d"
+  },
+  "fabric/src/main/java/io/github/westernbear/celerant/client/mixin/IrisFinalPassMixin.java": {
+    "mtime": 1794470325.0052874,
+    "seen": 1797295437.120043,
+    "ast_hash": "49e9774d3afd86b39a7743b360c74ef8",
+    "semantic_hash": "49e9774d3afd86b39a7743b360c74ef8"
+  },
+  "fabric/src/main/java/io/github/westernbear/celerant/platform/FabricPlatformHelper.java": {
+    "mtime": 1797294992.9965625,
+    "seen": 1797295437.1200442,
+    "ast_hash": "a27f784d0d2660b092efb395883b33dd",
+    "semantic_hash": "a27f784d0d2660b092efb395883b33dd"
+  },
+  "fabric/src/main/resources/celerant.client.mixins.json": {
+    "mtime": 1794470325.0052874,
+    "seen": 1797295437.120046,
+    "ast_hash": "c58f3380abbcc86b073cab38ffcb8fd3",
+    "semantic_hash": "c58f3380abbcc86b073cab38ffcb8fd3"
+  },
+  "fabric/src/main/resources/fabric.mod.json": {
+    "mtime": 1796960098.9525797,
+    "seen": 1797295437.120047,
+    "ast_hash": "134daabbc9b53dbadedbf37244a31ae6",
+    "semantic_hash": "134daabbc9b53dbadedbf37244a31ae6"
+  },
+  "gradlew": {
+    "mtime": 1794459934.1656609,
+    "seen": 1797295437.1200485,
+    "ast_hash": "45bf2667b1fbec0e07e42808dc662b6b",
+    "semantic_hash": "45bf2667b1fbec0e07e42808dc662b6b"
+  },
+  "neoforge/build.gradle": {
+    "mtime": 1797294992.9765608,
+    "seen": 1797295437.12005,
+    "ast_hash": "669ad2b48ffc952c2a82e9da5da7e54d",
+    "semantic_hash": "669ad2b48ffc952c2a82e9da5da7e54d"
+  },
+  "neoforge/src/gametest/java/io/github/westernbear/celerant/gametest/CelerantNeoForgeGameTestMod.java": {
+    "mtime": 1796811273.3400507,
+    "seen": 1797295437.1200514,
+    "ast_hash": "889effb28551e35ade2c97815cbf57f0",
+    "semantic_hash": "889effb28551e35ade2c97815cbf57f0"
+  },
+  "neoforge/src/gametest/java/io/github/westernbear/celerant/gametest/CelerantNeoForgeGameTestRunner.java": {
+    "mtime": 1797294992.9865615,
+    "seen": 1797295437.120053,
+    "ast_hash": "c9c5f7b677064f2edee8b1b6398e29ad",
+    "semantic_hash": "c9c5f7b677064f2edee8b1b6398e29ad"
+  },
+  "neoforge/src/main/java/io/github/westernbear/celerant/client/CelerantNeoForge.java": {
+    "mtime": 1797294983.4897518,
+    "seen": 1797295437.1200542,
+    "ast_hash": "18507b1fe41560238d7561d2aad723d4",
+    "semantic_hash": "18507b1fe41560238d7561d2aad723d4"
+  },
+  "neoforge/src/main/java/io/github/westernbear/celerant/client/mixin/IrisFinalPassMixin.java": {
+    "mtime": 1796815025.605077,
+    "seen": 1797295437.120056,
+    "ast_hash": "49e9774d3afd86b39a7743b360c74ef8",
+    "semantic_hash": "49e9774d3afd86b39a7743b360c74ef8"
+  },
+  "neoforge/src/main/java/io/github/westernbear/celerant/platform/NeoForgePlatformHelper.java": {
+    "mtime": 1797294983.5457566,
+    "seen": 1797295437.120057,
+    "ast_hash": "d931f6b5c1a607cfde5306a7dceedda7",
+    "semantic_hash": "d931f6b5c1a607cfde5306a7dceedda7"
+  },
+  "neoforge/src/main/resources/celerant.client.mixins.json": {
+    "mtime": 1794470325.0082877,
+    "seen": 1797295437.1200583,
+    "ast_hash": "c58f3380abbcc86b073cab38ffcb8fd3",
+    "semantic_hash": "c58f3380abbcc86b073cab38ffcb8fd3"
+  },
+  "scripts/check_vrm_corpus.py": {
+    "mtime": 1797294996.8328896,
+    "seen": 1797295437.12006,
+    "ast_hash": "1a0816d3ee44f1957ae3b140d2b59f92",
+    "semantic_hash": "1a0816d3ee44f1957ae3b140d2b59f92"
+  },
+  "scripts/release.sh": {
+    "mtime": 1796963188.1103642,
+    "seen": 1797295437.1200612,
+    "ast_hash": "d5b92336a81b1db3098eca30ac8ff823",
+    "semantic_hash": "d5b92336a81b1db3098eca30ac8ff823"
+  },
+  "scripts/toon-preflight.sh": {
+    "mtime": 1796367947.5798218,
+    "seen": 1797295437.1200628,
+    "ast_hash": "01f785411fe3e522b6d2a5f8badae330",
+    "semantic_hash": "01f785411fe3e522b6d2a5f8badae330"
+  },
+  "scripts/toon-run-pack.sh": {
+    "mtime": 1796806068.8030987,
+    "seen": 1797295437.1200716,
+    "ast_hash": "ab3e4cbb0d7eb6f17937e2b570c2eccd",
+    "semantic_hash": "ab3e4cbb0d7eb6f17937e2b570c2eccd"
+  },
+  "scripts/vrm_toon_assets.py": {
+    "mtime": 1796813472.9978228,
+    "seen": 1797295437.1200733,
+    "ast_hash": "c65b1a393c168bf74dcb946e396958dc",
+    "semantic_hash": "c65b1a393c168bf74dcb946e396958dc"
+  },
+  "settings.gradle": {
+    "mtime": 1794470325.0082877,
+    "seen": 1797295437.1200745,
+    "ast_hash": "3fa5b8ce0ab14f330173d415473cd230",
+    "semantic_hash": "3fa5b8ce0ab14f330173d415473cd230"
+  },
+  "AGENTS.md": {
+    "mtime": 1794459934.14766,
+    "seen": 1797295437.1201298,
+    "ast_hash": "60e0af95b231cde858b2246a1b719121",
+    "semantic_hash": "60e0af95b231cde858b2246a1b719121"
+  },
+  "CHANGELOG.md": {
+    "mtime": 1797293360.1085172,
+    "seen": 1797295437.1201313,
+    "ast_hash": "f7e0c615c227e4fefec401f64c4bca7d",
+    "semantic_hash": "f7e0c615c227e4fefec401f64c4bca7d"
+  },
+  "README.md": {
+    "mtime": 1796963217.968944,
+    "seen": 1797295437.1201384,
+    "ast_hash": "594d59e1fe74cddedae4ddd6680c6f60",
+    "semantic_hash": "594d59e1fe74cddedae4ddd6680c6f60"
+  },
+  "api/README.md": {
+    "mtime": 1796963193.8296669,
+    "seen": 1797295437.1201413,
+    "ast_hash": "94d12d69803c4337868087c4b02df02b",
+    "semantic_hash": "94d12d69803c4337868087c4b02df02b"
+  },
+  "celerant-paper/README.md": {
+    "mtime": 1796963182.7690816,
+    "seen": 1797295437.120143,
+    "ast_hash": "6c37b56c663f2fb1b619392f13dbb6ea",
+    "semantic_hash": "6c37b56c663f2fb1b619392f13dbb6ea"
+  },
+  "docs/examples/sendagaya-shino/README.md": {
+    "mtime": 1796369225.5798888,
+    "seen": 1797295437.1201475,
+    "ast_hash": "39db0f424486ef6ec33210e69530bee2",
+    "semantic_hash": "39db0f424486ef6ec33210e69530bee2"
+  },
+  "docs/images/README.md": {
+    "mtime": 1796804032.1509163,
+    "seen": 1797295437.120149,
+    "ast_hash": "133d1b0ad2f76f873bd45d2492e8a434",
+    "semantic_hash": "133d1b0ad2f76f873bd45d2492e8a434"
+  },
+  "docs/superpowers/plans/2026-08-27-loco-ui-i18n.md": {
+    "mtime": 1794459934.1636608,
+    "seen": 1797295437.120152,
+    "ast_hash": "6e48b9ed6f437f387c6d5404594da6db",
+    "semantic_hash": "6e48b9ed6f437f387c6d5404594da6db"
+  },
+  "docs/superpowers/plans/2026-08-27-multiplayer-hardened.md": {
+    "mtime": 1794459934.1636608,
+    "seen": 1797295437.1201534,
+    "ast_hash": "24d20709a905ffd43d76b9301284640d",
+    "semantic_hash": "24d20709a905ffd43d76b9301284640d"
+  },
+  "docs/superpowers/plans/2026-08-27-xpbd-bonecloth.md": {
+    "mtime": 1794459934.1636608,
+    "seen": 1797295437.1201549,
+    "ast_hash": "dcdcc388507ac9e549d2b4e3065c895c",
+    "semantic_hash": "dcdcc388507ac9e549d2b4e3065c895c"
+  },
+  "docs/superpowers/specs/2026-08-27-multiplayer-vrm-loco-design.md": {
+    "mtime": 1794459934.1636608,
+    "seen": 1797295437.1201565,
+    "ast_hash": "aba0dd61bdd4b05ab45bef85881d22d4",
+    "semantic_hash": "aba0dd61bdd4b05ab45bef85881d22d4"
+  },
+  "docs/superpowers/specs/2026-08-27-vrm-avatar-protection-research.md": {
+    "mtime": 1794459934.1636608,
+    "seen": 1797295437.1201577,
+    "ast_hash": "51fb2bd65e57615ac8c80bb68dedd516",
+    "semantic_hash": "51fb2bd65e57615ac8c80bb68dedd516"
+  },
+  "docs/superpowers/specs/2026-08-27-xpbd-bonecloth-design.md": {
+    "mtime": 1794459934.1646607,
+    "seen": 1797295437.120159,
+    "ast_hash": "f8e37e799de0c3dd75c9dc661199a053",
+    "semantic_hash": "f8e37e799de0c3dd75c9dc661199a053"
+  },
+  "common/src/main/resources/assets/celerant/icon.png": {
+    "mtime": 1794470325.0002873,
+    "seen": 1794473461.6390595,
+    "ast_hash": "f888f5ec61d426bf25475a0d00d88e01",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-face-shadow.png": {
+    "mtime": 1796813474.7959106,
+    "seen": 1796813530.3336775,
+    "ast_hash": "c6e3406321f3fca904fa78fdb79b0262",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-face.png": {
+    "mtime": 1796813474.6699045,
+    "seen": 1796813530.3336792,
+    "ast_hash": "e726abd1ef67f031a2bc3eafb883a924",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-light-0.png": {
+    "mtime": 1796813474.9989207,
+    "seen": 1796813530.3336804,
+    "ast_hash": "6e910b292ae3f871d3344e454af8c849",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-light-1.png": {
+    "mtime": 1796813475.1739292,
+    "seen": 1796813530.3336816,
+    "ast_hash": "e0552f4420d78ad29b619b195b4c01ac",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-light-10.png": {
+    "mtime": 1796813479.5561435,
+    "seen": 1796813530.3336833,
+    "ast_hash": "da1f18bd6ab72490dd6eb6d74b5f317f",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-light-11.png": {
+    "mtime": 1796813479.9231615,
+    "seen": 1796813530.3336847,
+    "ast_hash": "f665d03c86704470d3e7742021f7ee44",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-light-12.png": {
+    "mtime": 1796813480.2151756,
+    "seen": 1796813530.333686,
+    "ast_hash": "00c00bd350069bd2a64359b3def359c5",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-light-13.png": {
+    "mtime": 1796813480.4581876,
+    "seen": 1796813530.3336873,
+    "ast_hash": "580a8ae1ebdcc3bba8ba4fad284da59c",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-light-14.png": {
+    "mtime": 1796813480.7902038,
+    "seen": 1796813530.3336885,
+    "ast_hash": "e24276d2335a02a1cd7bc64494e6875c",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-light-15.png": {
+    "mtime": 1796813485.183419,
+    "seen": 1796813530.33369,
+    "ast_hash": "ba7523abbbe5553ab2617fcc2c788b10",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-light-16.png": {
+    "mtime": 1796813485.432431,
+    "seen": 1796813530.3336914,
+    "ast_hash": "2eaffebe9f8cc80be7de6ec0a516e226",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-light-2.png": {
+    "mtime": 1796813475.4059405,
+    "seen": 1796813530.3336928,
+    "ast_hash": "df5069422f265164f3ad18aa78ef6f19",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-light-3.png": {
+    "mtime": 1796813475.579949,
+    "seen": 1796813530.3336937,
+    "ast_hash": "d53275469ac865b9f986b9b177b65c0b",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-light-4.png": {
+    "mtime": 1796813475.723956,
+    "seen": 1796813530.333695,
+    "ast_hash": "e3dcb65475c3171cc9adbb3b8c63c2ce",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-light-5.png": {
+    "mtime": 1796813475.8729634,
+    "seen": 1796813530.333696,
+    "ast_hash": "164f8d330f58d0fd233bc72670ff333a",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-light-6.png": {
+    "mtime": 1796813476.01197,
+    "seen": 1796813530.333697,
+    "ast_hash": "fa69f0e732441a1ace11e1ababb1edf6",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-light-7.png": {
+    "mtime": 1796813476.4689925,
+    "seen": 1797295437.1201625,
+    "ast_hash": "475e0543151c4bea50dfe0283a30d781",
+    "semantic_hash": "475e0543151c4bea50dfe0283a30d781"
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-light-8.png": {
+    "mtime": 1796813476.622,
+    "seen": 1796813530.3336995,
+    "ast_hash": "a347ffdeb0b09f2ed84571544107df5f",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-light-9.png": {
+    "mtime": 1796813478.525093,
+    "seen": 1796813530.3337007,
+    "ast_hash": "2da62890207469173726f304a4a3c8fc",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-matcap-metal.png": {
+    "mtime": 1796813473.288837,
+    "seen": 1796813530.3337018,
+    "ast_hash": "fe865efb5b8fc3077e34034e4a26a72c",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-ramp-hair.png": {
+    "mtime": 1796813473.249835,
+    "seen": 1796813530.3337038,
+    "ast_hash": "91ff6b43c2a105fa37589c19ccb10021",
+    "semantic_hash": ""
+  },
+  "docs/examples/sendagaya-shino/sendagaya-toon-ramp.png": {
+    "mtime": 1796813473.246835,
+    "seen": 1796813530.333705,
+    "ast_hash": "86be42a0a806c4367dc9ec7ba518efa3",
+    "semantic_hash": ""
+  },
+  ".agents/skills/minecraft-ci-release/scripts/validate-workflow-snippets.sh": {
+    "mtime": 1796194900.5892243,
+    "seen": 1797295437.1198947,
+    "ast_hash": "995fd472f67b12b46e51dcf7269c25e7",
+    "semantic_hash": "995fd472f67b12b46e51dcf7269c25e7"
+  },
+  ".agents/skills/minecraft-ci-release/scripts/vendor/js-yaml.min.cjs": {
+    "mtime": 1796194900.5902243,
+    "seen": 1797295437.1199045,
+    "ast_hash": "a04e2a925a4f5360796e45dfd0b1c2cc",
+    "semantic_hash": "a04e2a925a4f5360796e45dfd0b1c2cc"
+  },
+  ".agents/skills/minecraft-commands-scripting/scripts/examples/rcon-backup-warning.sh": {
+    "mtime": 1796194900.5902243,
+    "seen": 1797295437.11991,
+    "ast_hash": "6d48384073f4e0d259610b48eeda58ec",
+    "semantic_hash": "6d48384073f4e0d259610b48eeda58ec"
+  },
+  ".agents/skills/minecraft-datapack/scripts/jq-shim.mjs": {
+    "mtime": 1796194900.5912242,
+    "seen": 1797295437.1199126,
+    "ast_hash": "e92bef18ab718a588e2f7e723ccf466e",
+    "semantic_hash": "e92bef18ab718a588e2f7e723ccf466e"
+  },
+  ".agents/skills/minecraft-datapack/scripts/validate-datapack.sh": {
+    "mtime": 1796194900.5912242,
+    "seen": 1797295437.1199152,
+    "ast_hash": "65d301a67998e826567ba3a9ff8079e3",
+    "semantic_hash": "65d301a67998e826567ba3a9ff8079e3"
+  },
+  ".agents/skills/minecraft-imagegen/scripts/scaffold-asset-brief.sh": {
+    "mtime": 1796194900.5922244,
+    "seen": 1797295437.1199174,
+    "ast_hash": "72da0a3630ee9aca79bb071005b18bf9",
+    "semantic_hash": "72da0a3630ee9aca79bb071005b18bf9"
+  },
+  ".agents/skills/minecraft-modding/scripts/check-build.sh": {
+    "mtime": 1796194900.5922244,
+    "seen": 1797295437.1199188,
+    "ast_hash": "83898a0f147a0c7490e962d59258a4e9",
+    "semantic_hash": "83898a0f147a0c7490e962d59258a4e9"
+  },
+  ".agents/skills/minecraft-multiloader/scripts/check-version-sanity.sh": {
+    "mtime": 1796194900.5932243,
+    "seen": 1797295437.1199205,
+    "ast_hash": "fca5d3ba452d9fa929ae3b8afa8b5d75",
+    "semantic_hash": "fca5d3ba452d9fa929ae3b8afa8b5d75"
+  },
+  ".agents/skills/minecraft-plugin-dev/scripts/validate-plugin-layout.sh": {
+    "mtime": 1796194900.5932243,
+    "seen": 1797295437.119922,
+    "ast_hash": "2f1c9431c17f133b4b8876c5b3cbc764",
+    "semantic_hash": "2f1c9431c17f133b4b8876c5b3cbc764"
+  },
+  ".agents/skills/minecraft-plugin-dev/scripts/vendor/js-yaml.min.cjs": {
+    "mtime": 1796194900.5942245,
+    "seen": 1797295437.1199238,
+    "ast_hash": "a04e2a925a4f5360796e45dfd0b1c2cc",
+    "semantic_hash": "a04e2a925a4f5360796e45dfd0b1c2cc"
+  },
+  ".agents/skills/minecraft-resource-pack/scripts/jq-shim.mjs": {
+    "mtime": 1796194900.5942245,
+    "seen": 1797295437.1199253,
+    "ast_hash": "2c927dc215a25ccf7216c717ccbc3ec3",
+    "semantic_hash": "2c927dc215a25ccf7216c717ccbc3ec3"
+  },
+  ".agents/skills/minecraft-resource-pack/scripts/validate-resource-pack.sh": {
+    "mtime": 1796194900.5942245,
+    "seen": 1797295437.119927,
+    "ast_hash": "12af891579c60beaf05cdb11fd4c9547",
+    "semantic_hash": "12af891579c60beaf05cdb11fd4c9547"
+  },
+  ".agents/skills/minecraft-testing/scripts/validate-test-layout.sh": {
+    "mtime": 1796194900.5952244,
+    "seen": 1797295437.1199286,
+    "ast_hash": "4eb78615a331be4cf6156e954f940ecc",
+    "semantic_hash": "4eb78615a331be4cf6156e954f940ecc"
+  },
+  ".agents/skills/minecraft-world-generation/scripts/jq-shim.mjs": {
+    "mtime": 1796194900.5952244,
+    "seen": 1797295437.1199298,
+    "ast_hash": "d76efc9f185c5c569b7e5a929bda9ae8",
+    "semantic_hash": "d76efc9f185c5c569b7e5a929bda9ae8"
+  },
+  ".agents/skills/minecraft-world-generation/scripts/validate-worldgen-json.sh": {
+    "mtime": 1796194900.5952244,
+    "seen": 1797295437.1199312,
+    "ast_hash": "c6e96cb26af2c15b2e59b63db9b3cd4b",
+    "semantic_hash": "c6e96cb26af2c15b2e59b63db9b3cd4b"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/toon/ToonStyle.java": {
+    "mtime": 1797294114.704142,
+    "seen": 1797295437.119995,
+    "ast_hash": "432e5bf186d9b0a8a5bf32d7196adf62",
+    "semantic_hash": "432e5bf186d9b0a8a5bf32d7196adf62"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/toon/ToonStyleProfile.java": {
+    "mtime": 1796807645.9334624,
+    "seen": 1797295437.1199968,
+    "ast_hash": "ff20eefc53486a31303311708138c182",
+    "semantic_hash": "ff20eefc53486a31303311708138c182"
+  },
+  "common/src/test/java/io/github/westernbear/celerant/client/toon/ToonStyleProfileTest.java": {
+    "mtime": 1797294967.2073627,
+    "seen": 1797295437.120023,
+    "ast_hash": "4d69ec3cb9be252bb03af52f73c730f1",
+    "semantic_hash": "4d69ec3cb9be252bb03af52f73c730f1"
+  },
+  ".agents/skills/minecraft-ci-release/SKILL.md": {
+    "mtime": 1796194900.5882242,
+    "seen": 1797295437.1200757,
+    "ast_hash": "c2add315bff941878af44b4a68297591",
+    "semantic_hash": "c2add315bff941878af44b4a68297591"
+  },
+  ".agents/skills/minecraft-ci-release/references/publishing-gradle.md": {
+    "mtime": 1796194900.5892243,
+    "seen": 1797295437.1200774,
+    "ast_hash": "2c78116cf5998ac752b34ed2303f98e0",
+    "semantic_hash": "2c78116cf5998ac752b34ed2303f98e0"
+  },
+  ".agents/skills/minecraft-commands-scripting/SKILL.md": {
+    "mtime": 1796194900.5902243,
+    "seen": 1797295437.1200788,
+    "ast_hash": "4a19fc9333d9d891da2bbfec5ea55616",
+    "semantic_hash": "4a19fc9333d9d891da2bbfec5ea55616"
+  },
+  ".agents/skills/minecraft-commands-scripting/references/command-reference.md": {
+    "mtime": 1796194900.5902243,
+    "seen": 1797295437.1200802,
+    "ast_hash": "141147979512b422b94713c47819d923",
+    "semantic_hash": "141147979512b422b94713c47819d923"
+  },
+  ".agents/skills/minecraft-commands-scripting/references/execute-cheat-sheet.md": {
+    "mtime": 1796194900.5902243,
+    "seen": 1797295437.1200814,
+    "ast_hash": "b9f37617b6f6b0ae6591f72ed8466094",
+    "semantic_hash": "b9f37617b6f6b0ae6591f72ed8466094"
+  },
+  ".agents/skills/minecraft-commands-scripting/references/selector-cheat-sheet.md": {
+    "mtime": 1796194900.5902243,
+    "seen": 1797295437.1200829,
+    "ast_hash": "47eab9c91809a886be62d47a52bfe59b",
+    "semantic_hash": "47eab9c91809a886be62d47a52bfe59b"
+  },
+  ".agents/skills/minecraft-datapack/SKILL.md": {
+    "mtime": 1796194900.5912242,
+    "seen": 1797295437.1200845,
+    "ast_hash": "a978095c9a0fa6b3e24b4d4b8ea3d4fb",
+    "semantic_hash": "a978095c9a0fa6b3e24b4d4b8ea3d4fb"
+  },
+  ".agents/skills/minecraft-datapack/references/data-examples.md": {
+    "mtime": 1796194900.5912242,
+    "seen": 1797295437.1200857,
+    "ast_hash": "2627dcda4fbe85ebd4b6bd3227f0af36",
+    "semantic_hash": "2627dcda4fbe85ebd4b6bd3227f0af36"
+  },
+  ".agents/skills/minecraft-essentials-ops/SKILL.md": {
+    "mtime": 1796194900.5912242,
+    "seen": 1797295437.1200874,
+    "ast_hash": "7d2443788b1fe65232e68dafbcc96368",
+    "semantic_hash": "7d2443788b1fe65232e68dafbcc96368"
+  },
+  ".agents/skills/minecraft-essentials-ops/references/permissions-and-rollout-checklists.md": {
+    "mtime": 1796194900.5912242,
+    "seen": 1797295437.1200886,
+    "ast_hash": "1ce50ac72504d4dfcfa7b3ddd034d59b",
+    "semantic_hash": "1ce50ac72504d4dfcfa7b3ddd034d59b"
+  },
+  ".agents/skills/minecraft-imagegen/SKILL.md": {
+    "mtime": 1796194900.5912242,
+    "seen": 1797295437.12009,
+    "ast_hash": "23fc65077c82efc1d4f0f868b873018a",
+    "semantic_hash": "23fc65077c82efc1d4f0f868b873018a"
+  },
+  ".agents/skills/minecraft-imagegen/references/asset-recipes.md": {
+    "mtime": 1796194900.5912242,
+    "seen": 1797295437.1200917,
+    "ast_hash": "a3a27753b209b6c7993ee00a0236a090",
+    "semantic_hash": "a3a27753b209b6c7993ee00a0236a090"
+  },
+  ".agents/skills/minecraft-imagegen/references/prompt-patterns.md": {
+    "mtime": 1796194900.5922244,
+    "seen": 1797295437.120093,
+    "ast_hash": "f72e7d9388cef1d87c481acc111c3d92",
+    "semantic_hash": "f72e7d9388cef1d87c481acc111c3d92"
+  },
+  ".agents/skills/minecraft-modding/SKILL.md": {
+    "mtime": 1796194900.5922244,
+    "seen": 1797295437.120095,
+    "ast_hash": "1a3f64553ad8a8d321e69d90911c4e62",
+    "semantic_hash": "1a3f64553ad8a8d321e69d90911c4e62"
+  },
+  ".agents/skills/minecraft-modding/references/common-patterns.md": {
+    "mtime": 1796194900.5922244,
+    "seen": 1797295437.1200967,
+    "ast_hash": "23acfd991f0c3036ebb3f487bdbb9c3f",
+    "semantic_hash": "23acfd991f0c3036ebb3f487bdbb9c3f"
+  },
+  ".agents/skills/minecraft-modding/references/fabric-api.md": {
+    "mtime": 1796194900.5922244,
+    "seen": 1797295437.1200986,
+    "ast_hash": "81cc7e119c32caf18626799e6321fe26",
+    "semantic_hash": "81cc7e119c32caf18626799e6321fe26"
+  },
+  ".agents/skills/minecraft-modding/references/forge-1.20.1-api.md": {
+    "mtime": 1796194900.5922244,
+    "seen": 1797295437.1201,
+    "ast_hash": "bbfd426aa26cdb2f608aa52e2d576cb2",
+    "semantic_hash": "bbfd426aa26cdb2f608aa52e2d576cb2"
+  },
+  ".agents/skills/minecraft-modding/references/neoforge-api.md": {
+    "mtime": 1796194900.5922244,
+    "seen": 1797295437.120102,
+    "ast_hash": "9eed61c75ceb4c1e17c089df6988cdc0",
+    "semantic_hash": "9eed61c75ceb4c1e17c089df6988cdc0"
+  },
+  ".agents/skills/minecraft-multiloader/SKILL.md": {
+    "mtime": 1796194900.5932243,
+    "seen": 1797295437.1201034,
+    "ast_hash": "2254f6ba45397e871666dbd8fa6e39fc",
+    "semantic_hash": "2254f6ba45397e871666dbd8fa6e39fc"
+  },
+  ".agents/skills/minecraft-multiloader/references/architectury-reference.md": {
+    "mtime": 1796194900.5932243,
+    "seen": 1797295437.1201053,
+    "ast_hash": "595555c991bb95b0259226d5d33463be",
+    "semantic_hash": "595555c991bb95b0259226d5d33463be"
+  },
+  ".agents/skills/minecraft-multiloader/references/legacy-1.21.11-template.md": {
+    "mtime": 1796194900.5932243,
+    "seen": 1797295437.1201067,
+    "ast_hash": "e5d890bf9494caa8447024352b97f73a",
+    "semantic_hash": "e5d890bf9494caa8447024352b97f73a"
+  },
+  ".agents/skills/minecraft-plugin-dev/SKILL.md": {
+    "mtime": 1796194900.5932243,
+    "seen": 1797295437.1201084,
+    "ast_hash": "b75a77a5f4df20a3dd48ce00c9548513",
+    "semantic_hash": "b75a77a5f4df20a3dd48ce00c9548513"
+  },
+  ".agents/skills/minecraft-plugin-dev/references/paper-plugin-commands.md": {
+    "mtime": 1796194900.5932243,
+    "seen": 1797295437.1201096,
+    "ast_hash": "494bd3f014bfb2ee3ad3cc6cb966af38",
+    "semantic_hash": "494bd3f014bfb2ee3ad3cc6cb966af38"
+  },
+  ".agents/skills/minecraft-plugin-dev/references/runtime-patterns.md": {
+    "mtime": 1796194900.5932243,
+    "seen": 1797295437.1201108,
+    "ast_hash": "c82bc75f2b9b05d839e49d3ed57b1f58",
+    "semantic_hash": "c82bc75f2b9b05d839e49d3ed57b1f58"
+  },
+  ".agents/skills/minecraft-resource-pack/SKILL.md": {
+    "mtime": 1796194900.5942245,
+    "seen": 1797295437.1201124,
+    "ast_hash": "c260df2c0580439d2c64b70cc7ae8448",
+    "semantic_hash": "c260df2c0580439d2c64b70cc7ae8448"
+  },
+  ".agents/skills/minecraft-resource-pack/references/conditional-assets.md": {
+    "mtime": 1796194900.5942245,
+    "seen": 1797295437.120114,
+    "ast_hash": "fc2e562366fed408264eae42673edbd3",
+    "semantic_hash": "fc2e562366fed408264eae42673edbd3"
+  },
+  ".agents/skills/minecraft-server-admin/SKILL.md": {
+    "mtime": 1796194900.5942245,
+    "seen": 1797295437.1201155,
+    "ast_hash": "58985563219884cdecf80d79d0856acc",
+    "semantic_hash": "58985563219884cdecf80d79d0856acc"
+  },
+  ".agents/skills/minecraft-server-admin/references/deployment-checklists.md": {
+    "mtime": 1796194900.5942245,
+    "seen": 1797295437.1201172,
+    "ast_hash": "1a823e235567cdcc3985745dfc429e15",
+    "semantic_hash": "1a823e235567cdcc3985745dfc429e15"
+  },
+  ".agents/skills/minecraft-testing/SKILL.md": {
+    "mtime": 1796194900.5942245,
+    "seen": 1797295437.120119,
+    "ast_hash": "7cb4c8996cffbdb381f53c73aeea671e",
+    "semantic_hash": "7cb4c8996cffbdb381f53c73aeea671e"
+  },
+  ".agents/skills/minecraft-testing/references/test-layouts.md": {
+    "mtime": 1796194900.5942245,
+    "seen": 1797295437.1201208,
+    "ast_hash": "1ab17d0472c7d3331171ae2bea224b84",
+    "semantic_hash": "1ab17d0472c7d3331171ae2bea224b84"
+  },
+  ".agents/skills/minecraft-world-generation/SKILL.md": {
+    "mtime": 1796194900.5952244,
+    "seen": 1797295437.1201222,
+    "ast_hash": "371e383480a68f56fdf3c90f7ce7002f",
+    "semantic_hash": "371e383480a68f56fdf3c90f7ce7002f"
+  },
+  ".agents/skills/minecraft-world-generation/references/legacy-1.21-worldgen-json.md": {
+    "mtime": 1796194900.5952244,
+    "seen": 1797295437.1201236,
+    "ast_hash": "c0ae364cba74a6b5064d83b29c67b902",
+    "semantic_hash": "c0ae364cba74a6b5064d83b29c67b902"
+  },
+  ".agents/skills/minecraft-worldedit-ops/SKILL.md": {
+    "mtime": 1796194900.5952244,
+    "seen": 1797295437.1201253,
+    "ast_hash": "b8975b7654ff60482639a87c42f91dfe",
+    "semantic_hash": "b8975b7654ff60482639a87c42f91dfe"
+  },
+  ".agents/skills/minecraft-worldedit-ops/references/safety-checklists.md": {
+    "mtime": 1796194900.5952244,
+    "seen": 1797295437.1201267,
+    "ast_hash": "811cdde35aa9307f1afbc3d8f0f7ad97",
+    "semantic_hash": "811cdde35aa9307f1afbc3d8f0f7ad97"
+  },
+  ".github/ISSUE_TEMPLATE/bug.yml": {
+    "mtime": 1796446967.4386623,
+    "seen": 1797295437.1199327,
+    "ast_hash": "28e1d91505884cb0e9796ce9b783a5fc",
+    "semantic_hash": "28e1d91505884cb0e9796ce9b783a5fc"
+  },
+  ".github/PULL_REQUEST_TEMPLATE.md": {
+    "mtime": 1796446967.4386623,
+    "seen": 1797295437.1201282,
+    "ast_hash": "6b04eef49d39a08d56e64d145a09de36",
+    "semantic_hash": "6b04eef49d39a08d56e64d145a09de36"
+  },
+  "CODE_OF_CONDUCT.md": {
+    "mtime": 1796446967.436662,
+    "seen": 1797295437.120133,
+    "ast_hash": "defa1484abc95bf6cb9d63f08a29e510",
+    "semantic_hash": "defa1484abc95bf6cb9d63f08a29e510"
+  },
+  "CONTRIBUTING.md": {
+    "mtime": 1796706927.981065,
+    "seen": 1797295437.1201344,
+    "ast_hash": "42083329a9915bc8e0d192ccac322848",
+    "semantic_hash": "42083329a9915bc8e0d192ccac322848"
+  },
+  "GITHUB-ACTION-PLAN.md": {
+    "mtime": 1796447204.1581452,
+    "seen": 1797295437.120136,
+    "ast_hash": "89b2af870e9cc064f05b4315623d9a78",
+    "semantic_hash": "89b2af870e9cc064f05b4315623d9a78"
+  },
+  "GITHUB-SEO-REPORT.md": {
+    "mtime": 1796446727.8115213,
+    "seen": 1797295437.1201372,
+    "ast_hash": "fc05dde2789e8a24dbad1d62098a356d",
+    "semantic_hash": "fc05dde2789e8a24dbad1d62098a356d"
+  },
+  "SECURITY.md": {
+    "mtime": 1796446967.436662,
+    "seen": 1797295437.1201398,
+    "ast_hash": "acb35710f2e070a7955ba0ffead1ed40",
+    "semantic_hash": "acb35710f2e070a7955ba0ffead1ed40"
+  },
+  "docs/README.md": {
+    "mtime": 1796963172.8795583,
+    "seen": 1797295437.1201441,
+    "ast_hash": "30ea59becabd8e8ff9c59b980b89561e",
+    "semantic_hash": "30ea59becabd8e8ff9c59b980b89561e"
+  },
+  "docs/images/github-social-preview.png": {
+    "mtime": 1796801842.7712815,
+    "seen": 1796801914.949246,
+    "ast_hash": "bb11f85ae34e229c46578c7931991f21",
+    "semantic_hash": ""
+  },
+  "docs/images/modrinth-icon.png": {
+    "mtime": 1796801842.807283,
+    "seen": 1796801914.9492471,
+    "ast_hash": "36e514816bfc1e16973aaee742f46466",
+    "semantic_hash": ""
+  },
+  "docs/modrinth.md": {
+    "mtime": 1796963200.142001,
+    "seen": 1797295437.1201506,
+    "ast_hash": "f87b19e466b9bc3f37fd66dbe70cc64f",
+    "semantic_hash": "f87b19e466b9bc3f37fd66dbe70cc64f"
+  },
+  "docs/curseforge.html": {
+    "mtime": 1796963210.1155286,
+    "seen": 1797295437.120146,
+    "ast_hash": "0eb2fc9a33c4e3c2f110d0002f993e00",
+    "semantic_hash": "0eb2fc9a33c4e3c2f110d0002f993e00"
+  },
+  "docs/images/example-cast-hero.png": {
+    "mtime": 1796802663.4099958,
+    "seen": 1796807304.4983351,
+    "ast_hash": "638948000cedea3dc54c96b1c2836821",
+    "semantic_hash": ""
+  },
+  "docs/images/example-victoria-rubin-portrait.png": {
+    "mtime": 1796801737.6677446,
+    "seen": 1796801914.9492412,
+    "ast_hash": "6a130138a948e0f8fe117f5b0eaca6a9",
+    "semantic_hash": ""
+  },
+  "docs/images/example-vita-portrait.png": {
+    "mtime": 1796801737.7207468,
+    "seen": 1796801914.9492424,
+    "ast_hash": "6023d985c60d7b84828d34664498ac54",
+    "semantic_hash": ""
+  },
+  "docs/images/example-vita-poses.png": {
+    "mtime": 1796801738.2507691,
+    "seen": 1796801914.9492435,
+    "ast_hash": "ac3372911ffa01330a02b6aae6b427ce",
+    "semantic_hash": ""
+  },
+  "docs/images/example-vivi-portrait.png": {
+    "mtime": 1796801737.6147423,
+    "seen": 1796801914.9492447,
+    "ast_hash": "81506dbb32cef0cabbeaaafafa649aef",
+    "semantic_hash": ""
+  },
+  "docs/images/example-lyra-hero.png": {
+    "mtime": 1796804015.217293,
+    "seen": 1796807304.498337,
+    "ast_hash": "38a77959d0d24dce01daa35d8ccc38f6",
+    "semantic_hash": ""
+  },
+  "docs/images/example-shibu-portrait.png": {
+    "mtime": 1796802663.1069803,
+    "seen": 1796807304.4983387,
+    "ast_hash": "76a05cee810ac1addfc16bc52c6e6789",
+    "semantic_hash": ""
+  },
+  "scripts/toon-run-pack-neoforge.sh": {
+    "mtime": 1796963188.1093643,
+    "seen": 1797295437.1200643,
+    "ast_hash": "2a0a9aeeb9380ce2ac28b432fa53e111",
+    "semantic_hash": "2a0a9aeeb9380ce2ac28b432fa53e111"
+  },
+  "build-logic/src/main/groovy/multiloader-publishing.gradle": {
+    "mtime": 1797294992.9915621,
+    "seen": 1797295437.1199508,
+    "ast_hash": "07b32c8be8fa450e562ed42cc7208669",
+    "semantic_hash": "07b32c8be8fa450e562ed42cc7208669"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/CelerantClientBootstrap.java": {
+    "mtime": 1797293870.411739,
+    "seen": 1797295437.1199658,
+    "ast_hash": "9bb5e8fce92d4cdb1fa83ca36ed8016a",
+    "semantic_hash": "9bb5e8fce92d4cdb1fa83ca36ed8016a"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/CelerantConfig.java": {
+    "mtime": 1797294938.7489338,
+    "seen": 1797295437.1199675,
+    "ast_hash": "9a9ca38c286ed268fdad8282d9cfcef4",
+    "semantic_hash": "9a9ca38c286ed268fdad8282d9cfcef4"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/VrmClientCommands.java": {
+    "mtime": 1797294983.4947522,
+    "seen": 1797295437.1199706,
+    "ast_hash": "be5e2d41d58eff91b77333e22e19e6bc",
+    "semantic_hash": "be5e2d41d58eff91b77333e22e19e6bc"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/mixin/AvatarRendererAccessor.java": {
+    "mtime": 1794470325.0052874,
+    "seen": 1797295437.1199749,
+    "ast_hash": "0f463c39ec35bce77d6e2f77fdc76b79",
+    "semantic_hash": "0f463c39ec35bce77d6e2f77fdc76b79"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/mixin/AvatarRendererMixin.java": {
+    "mtime": 1794470325.0052874,
+    "seen": 1797295437.1199765,
+    "ast_hash": "edd15a0ff96641c5f5b4e65b259df7f3",
+    "semantic_hash": "edd15a0ff96641c5f5b4e65b259df7f3"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/mixin/ItemInHandRendererMixin.java": {
+    "mtime": 1796959720.1068542,
+    "seen": 1797295437.1199777,
+    "ast_hash": "cc86dab0f19bf9bdd74374d43dbf0460",
+    "semantic_hash": "cc86dab0f19bf9bdd74374d43dbf0460"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/mixin/LivingEntityRendererMixin.java": {
+    "mtime": 1794470325.0052874,
+    "seen": 1797295437.1199794,
+    "ast_hash": "529a9a0e066bfcfc8cd5d5bb37b9f1eb",
+    "semantic_hash": "529a9a0e066bfcfc8cd5d5bb37b9f1eb"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/client/mixin/ToonShaderProjectionMixin.java": {
+    "mtime": 1796959722.9470336,
+    "seen": 1797295437.1199806,
+    "ast_hash": "4966c957b1bbb2e609dc808c56983d6a",
+    "semantic_hash": "4966c957b1bbb2e609dc808c56983d6a"
+  },
+  "common/src/main/java/io/github/westernbear/celerant/secure/AvatarKeys.java": {
+    "mtime": 1797294100.2888424,
+    "seen": 1797295437.1200101,
+    "ast_hash": "5a7b805027a4c77373af46d1955b2094",
+    "semantic_hash": "5a7b805027a4c77373af46d1955b2094"
+  },
+  "common/src/test/java/io/github/westernbear/celerant/client/VrmSelfCheckTest.java": {
+    "mtime": 1797295051.9425852,
+    "seen": 1797295437.1200185,
+    "ast_hash": "f6d737dbafd1d4caeb43af902c839e1f",
+    "semantic_hash": "f6d737dbafd1d4caeb43af902c839e1f"
+  },
+  "common/src/test/java/io/github/westernbear/celerant/client/physics/BoneClothSimulatorTest.java": {
+    "mtime": 1797294960.9228265,
+    "seen": 1797295437.12002,
+    "ast_hash": "27e4e7da211e6c83cb7586a68ca1fdaa",
+    "semantic_hash": "27e4e7da211e6c83cb7586a68ca1fdaa"
+  },
+  "common/src/test/java/io/github/westernbear/celerant/client/physics/SpringBoneColliderTest.java": {
+    "mtime": 1797294961.024835,
+    "seen": 1797295437.1200218,
+    "ast_hash": "fe5bbc757393e95139e603ed273e1f0c",
+    "semantic_hash": "fe5bbc757393e95139e603ed273e1f0c"
+  },
+  "docs/untangle-decision-log.md": {
+    "mtime": 1797295105.4051354,
+    "seen": 1797295437.1201608,
+    "ast_hash": "bd454b8ecbeefcc697b5fabf4e0b232f",
+    "semantic_hash": "bd454b8ecbeefcc697b5fabf4e0b232f"
+  },
+  "autoresearch/impl-261215-1120/handoff.json": {
+    "mtime": 1797301946.9221897,
+    "seen": 1797301955.7101579,
+    "ast_hash": "c447dfff61a72ec886dea3c1d8b2820a",
+    "semantic_hash": ""
+  },
+  "autoresearch/research-261215-1058/handoff.json": {
+    "mtime": 1797299927.8576987,
+    "seen": 1797301283.143698,
+    "ast_hash": "990bf139aa20de72e8e999322b9d3f6f",
+    "semantic_hash": ""
+  },
+  "autoresearch/impl-261215-1120/findings.md": {
+    "mtime": 1797301935.1836092,
+    "seen": 1797301955.7103431,
+    "ast_hash": "7d22f8faf77ebbc667b7bfd937805512",
+    "semantic_hash": ""
+  },
+  "autoresearch/research-261215-1058/findings.md": {
+    "mtime": 1797299921.690152,
+    "seen": 1797301283.143874,
+    "ast_hash": "b7af73158493f3c94606b3905231a8e0",
+    "semantic_hash": ""
+  },
+  "docs/vrm-iris-toon-performance-research.md": {
+    "mtime": 1797301923.700045,
+    "seen": 1797301955.7103734,
+    "ast_hash": "2d85d96a4dc6feb4cfdd02dd656d2d4b",
+    "semantic_hash": ""
+  }
+}

@@ -1,0 +1,120 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["release/github-v*"]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: github-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.repository == 'westernbear/celerant-vivecraft' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify version and successful CI for the exact revision
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          default_head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$DEFAULT_BRANCH" --jq '.object.sha')
+          [[ "$GITHUB_SHA" == "$default_head" ]] || { echo "Release requires default branch HEAD"; exit 1; }
+          version=$(sed -n 's/^version=//p' gradle.properties)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-(alpha|beta|rc)[0-9]+$ ]] || { echo "Expected a prerelease version"; exit 1; }
+          tag="v$version"
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            [[ "$GITHUB_REF_NAME" == "release/github-$tag" ]] || { echo "Release branch and version differ"; exit 1; }
+          else
+            [[ "$GITHUB_REF_NAME" == "$DEFAULT_BRANCH" ]] || { echo "Dispatch from the default branch"; exit 1; }
+          fi
+          branch=$(jq -nr --arg b "$DEFAULT_BRANCH" '$b|@uri')
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/build.yml/runs?head_sha=$GITHUB_SHA&branch=$branch&event=push&status=success&per_page=1" --jq '.workflow_runs[0].id // empty')
+          [[ "$run" =~ ^[0-9]+$ ]] || { echo "Default-branch CI has not passed for this commit"; exit 1; }
+          printf 'version=%s\ntag=%s\nrun=%s\n' "$version" "$tag" "$run" >> "$GITHUB_OUTPUT"
+      - name: Download Fabric artifact from successful CI
+        uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.gate.outputs.run }}
+          name: celerant-fabric-${{ github.sha }}
+          path: dist/fabric
+      - name: Download NeoForge artifact from successful CI
+        uses: actions/download-artifact@v7
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.gate.outputs.run }}
+          name: celerant-neoforge-${{ github.sha }}
+          path: dist/neoforge
+      - name: Verify and stage the exact CI artifacts
+        env:
+          VERSION: ${{ steps.gate.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist/release
+          for loader in Fabric NeoForge; do
+            name="Celerant-Vivecraft-${loader}-$VERSION.jar"
+            mapfile -t jars < <(find "dist/${loader,,}" -type f -name "$name")
+            [[ ${#jars[@]} == 1 ]] || { echo "Expected exactly one $name"; exit 1; }
+            unzip -tq "${jars[0]}"
+            python3 - "${jars[0]}" "$loader" "$VERSION" <<'PY'
+          import json, sys, tomllib, zipfile
+          file, loader, version = sys.argv[1:]
+          with zipfile.ZipFile(file) as jar:
+              names = set(jar.namelist())
+              expected = 'io/github/westernbear/celerant/client/'
+              for cls in ['VrmRuntime', 'VivecraftTracking', 'VrSolver']:
+                  assert expected + cls + '.class' in names, cls
+              assert not any(n.startswith(('net/minecraft/', 'org/vivecraft/', 'dev/architectury/', 'test/')) for n in names)
+              if loader == 'Fabric':
+                  meta = json.loads(jar.read('fabric.mod.json'))
+                  assert meta['id'] == 'celerant' and meta['version'] == version
+              else:
+                  meta = tomllib.loads(jar.read('META-INF/neoforge.mods.toml').decode('utf-8'))
+                  assert any(m['modId'] == 'celerant' and m['version'] == version for m in meta['mods'])
+          PY
+            cp "${jars[0]}" "dist/release/$name"
+          done
+          (cd dist/release && sha256sum *.jar > SHA256SUMS.txt)
+      - name: Publish GitHub prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.gate.outputs.tag }}
+          RUN_ID: ${{ steps.gate.outputs.run }}
+        run: |
+          set -euo pipefail
+          # Create a new tag at the verified commit. If the prior upload failed,
+          # only a tag already pointing to this exact commit can be reused.
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$TAG" \
+            --jq ".[] | select(.ref == \"refs/tags/$TAG\") | .object.sha")
+          if [[ -z "$existing" ]]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA" --silent
+          else
+            [[ "$existing" == "$GITHUB_SHA" ]] || { echo "Tag already points elsewhere"; exit 1; }
+          fi
+          notes=$(cat <<EOF
+          Requires Minecraft Java 26.3 and Java 25. Use one loader JAR in place of upstream Celerant.
+          See the [install guide](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/docs/README.md) and the [matching CI run](https://github.com/$GITHUB_REPOSITORY/actions/runs/$RUN_ID).
+
+          Local avatar tracking was verified with Vivecraft NullVR and synthetic 3-, 6-, and 10-point input. Physical headsets and external trackers were not tested. This is a prerelease.
+
+          Corresponding source: [exact commit](https://github.com/$GITHUB_REPOSITORY/tree/$GITHUB_SHA), also available in the generated source archives. See LICENSE and NOTICE.md.
+          EOF
+          )
+          gh release create "$TAG" dist/release/*.jar dist/release/SHA256SUMS.txt \
+            --verify-tag --prerelease --title "Celerant Vivecraft $TAG" --notes "$notes"

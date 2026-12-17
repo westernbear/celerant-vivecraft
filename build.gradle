@@ -1,0 +1,32 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version '1.17.21' apply false
+	id 'net.neoforged.moddev' version '2.0.150' apply false
+}
+
+// A Maven Central replica keeps GitHub runners from failing on Central's shared-IP throttling.
+allprojects {
+	repositories {
+		maven {
+			name = 'MavenCentralMirror'
+			url = uri('https://maven-central-eu.storage-download.googleapis.com/maven2/')
+		}
+	}
+}
+
+tasks.register('buildAll') {
+	group = 'build'
+	description = 'Build all Celerant modules'
+	dependsOn ':api:build', ':common:check', ':fabric:build', ':neoforge:build'
+}
+
+tasks.register('runFabricClientGameTest') {
+	group = 'verification'
+	description = 'Run Fabric client GameTest'
+	dependsOn ':fabric:runClientGameTest'
+}
+
+tasks.register('runNeoForgeClientGameTest') {
+	group = 'verification'
+	description = 'Run NeoForge client GameTest smoke harness'
+	dependsOn ':neoforge:runClientGameTest'
+}

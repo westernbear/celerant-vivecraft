@@ -1,0 +1,24 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "AGPL-3.0-only"
+
+[[mods]]
+modId = "celerant_gametest"
+version = "1.0.0"
+displayName = "Celerant NeoForge GameTest"
+authors = "westernbear"
+description = "NeoForge client smoke harness for Celerant."
+
+[[dependencies.celerant_gametest]]
+modId = "celerant"
+type = "required"
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "CLIENT"
+
+[[dependencies.celerant_gametest]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.3,)"
+ordering = "NONE"
+side = "CLIENT"

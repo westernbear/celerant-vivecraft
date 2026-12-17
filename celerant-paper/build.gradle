@@ -1,0 +1,38 @@
+plugins {
+	id 'java'
+}
+
+def rootProps = new Properties()
+file('../gradle.properties').withInputStream { rootProps.load(it) }
+
+group = 'io.github.westernbear'
+version = rootProps.getProperty('version')
+
+base {
+	archivesName = 'Celerant-Paper'
+}
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
+}
+
+repositories {
+	mavenCentral()
+	maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+dependencies {
+	compileOnly 'io.papermc.paper:paper-api:26.3.build.273-stable'
+}
+
+processResources {
+	filesMatching('plugin.yml') {
+		expand version: project.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+}

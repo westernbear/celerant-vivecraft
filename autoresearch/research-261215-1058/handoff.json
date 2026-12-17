@@ -1,0 +1,24 @@
+{
+  "run": "research-261215-1058",
+  "mode": "single-pass dispatch",
+  "archetype": "document",
+  "goal": "fresh research on optimizing VRM render and Iris ShaderPack render with a toon composite, adopting optimization techniques used by shipped games (Genshin, Endfield, etc.)",
+  "terminal_choice": "new research note + ranked adoption plan; no source changes",
+  "outcome": "progressed",
+  "errors_remaining": 0,
+  "untested_gaps": 9,
+  "regression_verdict": "STABLE",
+  "pending_verify": true,
+  "verdict": "DISPATCHED",
+  "artifacts": [
+    "docs/vrm-iris-toon-performance-research.md"
+  ],
+  "notes": [
+    "Discarded the earlier report at the user's request; it is archived outside the repo.",
+    "Corrected two structural errors in the earlier report: the mesh is de-indexed to 363,351 vertices at load, and StagedVertexBuffer cannot draw a custom index buffer.",
+    "Found a measurement regression at HEAD: the runtime disable property is read once into a static final (ToonShader.java:9, commit 3399955), so the matrix OFF state no longer disables toon.",
+    "No real-GPU timing was measured; the box runs the gametest under llvmpipe. The report labels op-count estimates as estimates.",
+    "untested_gaps counts the open measurement/feasibility items: real-GPU ON/OFF/avatar-off timings, indexed-buffer implementation, GPU-skinning port, P2 generation invalidation, P4 culling behavior, P5 rim/prepass restructure, P6 variant parity, P7 scissor/half-res rim gates, P10 LOD quality.",
+    "Endfield evidence is a secondary conference report; Genshin, GG, HSR, Hi-Fi, Unity/Unreal and Iris sources are primary."
+  ]
+}

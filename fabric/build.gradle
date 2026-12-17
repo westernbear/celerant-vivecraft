@@ -1,0 +1,97 @@
+plugins {
+	id 'net.fabricmc.fabric-loom'
+	id 'multiloader-loader'
+}
+
+base {
+	archivesName = 'Celerant-Vivecraft-Fabric'
+}
+
+repositories {
+	maven {
+		name = 'MavenCentralMirror'
+		url = uri('https://maven-central-eu.storage-download.googleapis.com/maven2/')
+	}
+	maven {
+		name = 'CaffeineMC'
+		url = 'https://maven.caffeinemc.net/releases'
+		content { includeGroup 'net.caffeinemc' }
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+	if (providers.gradleProperty('localMcgltfApi').isPresent()) {
+		compileOnly files(providers.gradleProperty('localMcgltfApi').get())
+		runtimeOnly files(providers.gradleProperty('localMcgltfApi').get())
+	} else {
+		compileOnly "com.modularmods.mcgltf:mcgltf-api:${mcgltf_version}"
+	}
+	if (providers.gradleProperty('localMcgltfCommon').isPresent()) {
+		compileOnly files(providers.gradleProperty('localMcgltfCommon').get())
+		runtimeOnly files(providers.gradleProperty('localMcgltfCommon').get())
+	}
+	if (providers.gradleProperty('localMcgltfFabric').isPresent()) {
+		runtimeOnly files(providers.gradleProperty('localMcgltfFabric').get())
+	} else if (providers.gradleProperty('localMcgltf').isPresent()) {
+		runtimeOnly files(providers.gradleProperty('localMcgltf').get())
+	}
+	compileOnly "maven.modrinth:iris:${iris_version}"
+	runtimeOnly "maven.modrinth:iris:${iris_version}"
+	runtimeOnly "net.caffeinemc:sodium-fabric:${sodium_version}"
+	runtimeOnly("maven.modrinth:oneconfig:${oneconfig_version}") { transitive = false }
+	// Modrinth Maven exposes this project under its project ID; the JAR is named compose-bundle.
+	runtimeOnly "maven.modrinth:eHe8QhtD:${compose_multiplatform_version}"
+	runtimeOnly "net.fabricmc:fabric-language-kotlin:${fabric_language_kotlin_version}"
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'celerant-gametest'
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+tasks.named('runClientGameTest') {
+	dependsOn tasks.named('prepareIrisGameTest')
+	jvmArgs '-Dfabric.noGui=true'
+}
+
+loom {
+	runs {
+		client {
+			client()
+			setConfigName('Fabric Client')
+			ideConfigGenerated(true)
+			runDir('runs/client')
+		}
+	}
+}
+
+
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements', 'includeInternal', 'modCompileClasspath'].each { variant ->
+	configurations.named(variant) {
+		attributes {
+			attribute(loaderAttribute, 'fabric')
+		}
+	}
+}
+sourceSets.configureEach {
+	[it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant ->
+		configurations.named(variant) {
+			attributes {
+				attribute(loaderAttribute, 'fabric')
+			}
+		}
+	}
+}
+
+
+// Must match Loom's clientGameTest run directory.
+ext.irisGameTestDir = layout.buildDirectory.dir('run/clientGameTest').get().asFile

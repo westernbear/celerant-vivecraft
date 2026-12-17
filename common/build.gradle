@@ -1,0 +1,88 @@
+plugins {
+	id 'multiloader-common'
+	id 'net.neoforged.moddev'
+}
+
+neoForge {
+	neoFormVersion = neo_form_version
+}
+
+repositories {
+	maven {
+		url = 'https://api.modrinth.com/maven'
+		content { includeGroup 'maven.modrinth' }
+	}
+}
+
+dependencies {
+	testImplementation("maven.modrinth:vivecraft:${vivecraft_fabric_id}") { transitive = false }
+	api project(':api')
+	compileOnly "net.fabricmc:sponge-mixin:${sponge_mixin_version}"
+	compileOnly(annotationProcessor('io.github.llamalad7:mixinextras-common:0.5.3'))
+	if (providers.gradleProperty('localMcgltfApi').isPresent()) {
+		def apiJar = files(providers.gradleProperty('localMcgltfApi').get())
+		compileOnly apiJar
+		testRuntimeOnly apiJar
+	} else {
+		compileOnly "com.modularmods.mcgltf:mcgltf-api:${mcgltf_version}"
+		testRuntimeOnly "com.modularmods.mcgltf:mcgltf-api:${mcgltf_version}"
+	}
+	if (providers.gradleProperty('localMcgltfCommon').isPresent()) {
+		def commonJar = files(providers.gradleProperty('localMcgltfCommon').get())
+		compileOnly commonJar
+		testRuntimeOnly commonJar
+	} else {
+		compileOnly "com.modularmods.mcgltf:mcgltf-common-${minecraft_version}:${mcgltf_version}"
+		testRuntimeOnly "com.modularmods.mcgltf:mcgltf-common-${minecraft_version}:${mcgltf_version}"
+	}
+	testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.13.4'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+	dependsOn tasks.named('compileJava')
+}
+
+sourceSets {
+	test {
+		compileClasspath += sourceSets.main.compileClasspath
+		runtimeClasspath += sourceSets.main.runtimeClasspath
+	}
+}
+
+
+configurations {
+	commonJava {
+		canBeResolved = false
+		canBeConsumed = true
+	}
+	commonResources {
+		canBeResolved = false
+		canBeConsumed = true
+	}
+}
+
+artifacts {
+	commonJava sourceSets.main.java.sourceDirectories.singleFile
+	commonResources sourceSets.main.resources.sourceDirectories.singleFile
+}
+
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements'].each { variant ->
+	configurations.named(variant) {
+		attributes {
+			attribute(loaderAttribute, 'common')
+		}
+	}
+}
+sourceSets.configureEach {
+	[it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant ->
+		configurations.named(variant) {
+			attributes {
+				attribute(loaderAttribute, 'common')
+			}
+		}
+	}
+}
+

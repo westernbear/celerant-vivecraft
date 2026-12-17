@@ -1,0 +1,34 @@
+{
+  "run": "impl-261215-1120",
+  "mode": "single-pass dispatch",
+  "archetype": "build-feature",
+  "goal": "adopt the top-ranked VRM/toon optimizations from research-261215-1058",
+  "terminal_choice": "P0 + P1 + P4 + P2a landed and validated; no commit/push",
+  "outcome": "progressed",
+  "errors_remaining": 0,
+  "untested_gaps": 6,
+  "regression_verdict": "STABLE",
+  "pending_verify": true,
+  "verdict": "IMPLEMENTED",
+  "artifacts": [
+    "docs/vrm-iris-toon-performance-research.md",
+    "common/src/main/java/io/github/westernbear/celerant/client/toon/ToonShader.java",
+    "common/src/main/java/io/github/westernbear/celerant/client/VrmRuntime.java",
+    "/tmp/opencode/mcgltf-src/common/src/main/java/com/modularmods/mcgltf/RenderedGltfModel.java",
+    "/tmp/opencode/mcgltf-src/common/src/main/java/com/modularmods/mcgltf/RenderedGltfScene.java",
+    "/tmp/opencode/mcgltf-src/common/src/main/java/com/modularmods/mcgltf/ToonShaderRenderer.java",
+    "build/toon-evidence/BSL_v10.1.9-8ftK8xIP",
+    "build/toon-evidence/BSL_v10.1.9-PNmFv9n1",
+    "build/toon-evidence/BSL_v10.1.9-Y1Cgjwwv"
+  ],
+  "notes": [
+    "P1 removes the toon-only de-index step and draws with a cached USAGE_INDEX buffer via drawIndexed.",
+    "P4 culls the placed avatar against CameraRenderState.cullFrustum using per-scene model bounds.",
+    "P2a reuses node/skin snapshots for a static placed avatar, skips the morph loop when all weights are zero, and skips skin-matrix comparison when the palette object is unchanged.",
+    "P0 restores the runtime test toggle that commit 3399955 had made static-final.",
+    "Three BSL matrix runs pass hash/patched-program/pack-active/restored-pixel gates; the mesh is visually intact.",
+    "No real-GPU timing; llvmpipe host load varied, so frame medians are not a speed-up claim.",
+    "pending_verify is true for the same reason as the research run: the visual gates and CPU/GPU timings still need a real-GPU pass.",
+    "untested_gaps: P2 generation-keyed reuse, P3 GPU skinning, P5 prepass removal, P6 variants, P7 scissor/half-res, P8 bloom/HDR, off-screen culling exercised, real-GPU timing."
+  ]
+}

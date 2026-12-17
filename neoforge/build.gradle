@@ -1,0 +1,106 @@
+plugins {
+	id 'multiloader-loader'
+	id 'net.neoforged.moddev'
+}
+
+base {
+	archivesName = 'Celerant-Vivecraft-NeoForge'
+}
+
+
+
+dependencies {
+	if (providers.gradleProperty('localMcgltfApi').isPresent()) {
+		compileOnly files(providers.gradleProperty('localMcgltfApi').get())
+		runtimeOnly files(providers.gradleProperty('localMcgltfApi').get())
+	} else {
+		compileOnly "com.modularmods.mcgltf:mcgltf-api:${mcgltf_version}"
+	}
+	if (providers.gradleProperty('localMcgltfCommon').isPresent()) {
+		compileOnly files(providers.gradleProperty('localMcgltfCommon').get())
+		runtimeOnly files(providers.gradleProperty('localMcgltfCommon').get())
+	}
+	if (providers.gradleProperty('localMcgltfNeoForge').isPresent()) {
+		runtimeOnly files(providers.gradleProperty('localMcgltfNeoForge').get())
+	}
+	compileOnly "maven.modrinth:iris:${iris_neoforge_version}"
+	if (providers.gradleProperty('irisRuntime').orElse('false').get().toBoolean()) {
+		runtimeOnly "maven.modrinth:iris:${iris_neoforge_version}"
+		runtimeOnly "maven.modrinth:sodium:${sodium_neoforge_version}"
+	}
+}
+
+sourceSets {
+	gametest {
+		compileClasspath += sourceSets.main.compileClasspath
+		runtimeClasspath += sourceSets.main.runtimeClasspath
+	}
+}
+
+evaluationDependsOn(':api')
+
+neoForge {
+	version = neoforge_version
+	runs {
+		configureEach {
+			systemProperty('neoforge.enabledGameTestNamespaces', mod_id)
+			ideName = "NeoForge ${it.name.capitalize()} (${project.path})"
+		}
+		client {
+			client()
+			gameDirectory = layout.projectDirectory.dir('runs/client').asFile
+		}
+		clientGameTest {
+			client()
+			gameDirectory = layout.projectDirectory.dir('runs/clientGameTest').asFile
+		}
+	}
+	mods {
+		"${mod_id}" {
+			sourceSet sourceSets.main
+			// API classes are shaded into the release jar; mirror that in dev runs.
+			sourceSet project(':api').sourceSets.main
+		}
+		'celerant_gametest' {
+			sourceSet sourceSets.gametest
+		}
+	}
+}
+
+
+def shaderPack = providers.gradleProperty('shaderPack')
+
+tasks.named('runClientGameTest') {
+	dependsOn tasks.named('prepareIrisGameTest')
+	jvmArgs '-Dcelerant.gametest=true'
+	if (shaderPack.isPresent()) {
+		jvmArgs '-Dcelerant.gametest.requireShaderPack=true'
+	}
+	if (providers.gradleProperty('irisRuntime').orElse('false').get().toBoolean()) {
+		dependsOn configurations.runtimeClasspath
+	}
+}
+
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements'].each { variant ->
+	configurations.named(variant) {
+		attributes {
+			attribute(loaderAttribute, 'neoforge')
+		}
+	}
+}
+sourceSets.configureEach {
+	[it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName, it.getTaskName(null, 'jarJar')].each { variant ->
+		if (configurations.findByName(variant) != null) {
+			configurations.named(variant) {
+				attributes {
+					attribute(loaderAttribute, 'neoforge')
+				}
+			}
+		}
+	}
+}
+
+
+// Must match the ModDev clientGameTest run gameDirectory above.
+ext.irisGameTestDir = layout.projectDirectory.dir('runs/clientGameTest').asFile

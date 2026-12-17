@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "${mod_id}",
+	"version": "${version}",
+	"name": "${mod_name}",
+	"description": "${description}",
+	"authors": [
+		"${mod_author}"
+	],
+	"license": "${license}",
+	"icon": "assets/celerant/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"io.github.westernbear.celerant.client.CelerantFabricClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "celerant.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"suggests": {
+		"architectury": ">=22.1.7",
+		"vivecraft": "*"
+	},
+	"depends": {
+		"fabricloader": ">=${fabric_loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=${java_version}",
+		"fabric-api": "*",
+		"mcgltf": ">=${mcgltf_version}",
+		"iris": ">=1.12.3",
+		"oneconfig": ">=1.11.2"
+	}
+}

@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible Celerant issue
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [player guide](https://github.com/westernbear/celerant-vivecraft/blob/HEAD/docs/README.md#troubleshooting) and search existing issues. Report vulnerabilities through [GitHub Security](https://github.com/westernbear/celerant-vivecraft/security/advisories/new).
+  - type: dropdown
+    id: loader
+    attributes:
+      label: Loader
+      options:
+        - Fabric
+        - NeoForge
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Minecraft, Java, loader, and mod versions
+      description: Include Celerant, MCglTF, and any relevant Iris, Sodium, ShaderPack, or OneConfig versions.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include what you expected, what happened, and whether the CC0 sample avatar reproduces it.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or screenshots
+      description: Remove personal data and use only files you have permission to share.
