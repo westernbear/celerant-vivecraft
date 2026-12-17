@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import javax.imageio.ImageIO;
@@ -390,7 +391,6 @@ public final class CelerantFabricClientGameTest implements FabricClientGameTest 
 	}
 
 	private static void clickUiCategory(ClientGameTestContext context, String category) {
-		clickUiBounds(context, context.computeOnClient(client -> findClickableTextBounds(client, category)));
 		String marker = switch (category) {
 			case "Model" -> "VRM model";
 			case "Avatar" -> "Replace local player";
@@ -401,23 +401,89 @@ public final class CelerantFabricClientGameTest implements FabricClientGameTest 
 			case "Interface" -> "Runtime status";
 			default -> throw new AssertionError("unknown OneConfig category: " + category);
 		};
-		// OneConfig composes the next category while it is still sliding into view.
-		UiBounds[] previous = {null};
-		int[] stableTicks = {0};
-		try {
+		// Reopening a screen exposes the navigation semantics before its animated controls
+		// can receive pointer clicks. Wait for the target itself, not just its text.
+		AssertionError firstFailure = null;
+		for (int attempt = 0; attempt < 2; attempt++) {
+			UiBounds target = waitForStableBounds(context, client -> {
+				if (!isCelerantOneConfigRoute(client)) return null;
+				return findClickableTextBounds(client, category);
+			}, 200);
+			context.getInput().setCursorPos(target.centerX(), target.centerY());
 			context.waitFor(client -> {
-				UiBounds current = semanticNodes(client).stream()
+				if (!isCelerantOneConfigRoute(client) || client.mouseHandler.isMouseGrabbed()) return false;
+				try {
+					// PolyCompose reads the live mouse handler position, not the scheduled event.
+					return findClickableTextBounds(client, category)
+						.contains(client.mouseHandler.xpos(), client.mouseHandler.ypos());
+				} catch (AssertionError | NullPointerException ignored) {
+					return false;
+				}
+			}, 80);
+			context.getInput().holdMouse(SDLMouse.SDL_BUTTON_LEFT);
+			try {
+				context.waitTicks(2);
+			} finally {
+				context.getInput().releaseMouse(SDLMouse.SDL_BUTTON_LEFT);
+			}
+			try {
+				// The next panel may appear in tree semantics while still sliding into view.
+				waitForStableBounds(context, client -> semanticNodes(client).stream()
 					.filter(node -> hasExactText(semanticConfig(node), marker))
 					.map(CelerantFabricClientGameTest::semanticBounds)
 					.filter(UiBounds::hasArea)
-					.findFirst().orElse(null);
-				stableTicks[0] = current != null && current.equals(previous[0]) ? stableTicks[0] + 1 : 0;
-				previous[0] = current;
-				return stableTicks[0] >= 3;
-			}, 200);
-		} catch (AssertionError exception) {
-			throw new AssertionError("OneConfig category did not settle: " + category, exception);
+					.findFirst().orElse(null), 200);
+				return;
+			} catch (AssertionError failure) {
+				if (firstFailure == null) firstFailure = failure;
+				else firstFailure.addSuppressed(failure);
+				// Sample the layout again before one bounded retry. Never invoke the callback
+				// directly or treat a missing marker as a successful UI transition.
+				System.out.println("[Celerant Fabric GameTest] category " + category
+					+ " missing after pointer input at " + target + " (attempt " + (attempt + 1) + ")");
+			}
 		}
+		try {
+			capturePresentedWindow(context, "celerant-oneconfig-category-timeout-os");
+		} catch (AssertionError captureFailure) {
+			firstFailure.addSuppressed(captureFailure);
+		}
+		throw new AssertionError("OneConfig category did not settle: " + category, firstFailure);
+	}
+
+	private static UiBounds waitForStableBounds(ClientGameTestContext context,
+			Function<Minecraft, UiBounds> locate, int timeout) {
+		UiBounds[] previous = {null};
+		int[] stableFrames = {0};
+		long[] renderedFrame = {Long.MIN_VALUE};
+		long[] stableSince = {0L};
+		context.waitFor(client -> {
+			long frame = client.getFrameTimeNs();
+			if (frame == renderedFrame[0]) return false;
+			renderedFrame[0] = frame;
+			UiBounds current = null;
+			try {
+				current = locate.apply(client);
+			} catch (AssertionError | NullPointerException ignored) {
+				// A Compose scene can still be absent or clipped during transition.
+			}
+			if (current == null || !current.hasArea()) {
+				previous[0] = null;
+				stableFrames[0] = 0;
+				return false;
+			}
+			if (current.near(previous[0])) {
+				stableFrames[0]++;
+			} else {
+				stableFrames[0] = 0;
+				stableSince[0] = System.nanoTime();
+			}
+			previous[0] = current;
+			// Do not confuse multiple catch-up ticks with completed rendering. OneConfig's
+			// opening transition can expose a text hit box for 250 ms before input is routed.
+			return stableFrames[0] >= 3 && System.nanoTime() - stableSince[0] >= 275_000_000L;
+		}, timeout);
+		return previous[0];
 	}
 
 	private static void clickUiRowControl(ClientGameTestContext context, String title, String semanticKey) {
@@ -560,7 +626,7 @@ public final class CelerantFabricClientGameTest implements FabricClientGameTest 
 			for (Object parent = semanticParent(node); parent != null; parent = semanticParent(parent)) {
 				if (semanticConfig(parent).contains("OnClick :")) {
 					UiBounds bounds = semanticBounds(parent);
-					if (best == null || bounds.left() < best.left()) {
+					if (bounds.hasArea() && (best == null || bounds.left() < best.left())) {
 						best = bounds;
 					}
 					break;
@@ -762,6 +828,16 @@ public final class CelerantFabricClientGameTest implements FabricClientGameTest 
 	private record UiBounds(float left, float top, float right, float bottom) {
 		boolean hasArea() {
 			return width() > 0.0F && height() > 0.0F;
+		}
+
+		boolean contains(double x, double y) {
+			return x > left && x < right && y > top && y < bottom;
+		}
+
+		boolean near(UiBounds other) {
+			return other != null && Math.abs(left - other.left) < .25f
+				&& Math.abs(top - other.top) < .25f && Math.abs(right - other.right) < .25f
+				&& Math.abs(bottom - other.bottom) < .25f;
 		}
 
 		float width() {
