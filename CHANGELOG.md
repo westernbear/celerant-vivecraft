@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0
+
+- Rebuild as a Celerant addon: the mod now compiles against `celerant-api` and requires the Celerant 1.6.0+ loader mod at runtime instead of bundling Celerant sources. Celerant features (toon shading, Warudo-style emotes, VMC/OSC input, blueprints, virtual camera) come from Celerant itself.
+- Drive the avatar through the new `VrmAvatarHandle.setTrackingPose` quaternion override on the raw rest skeleton (`rawSkeletonProfile`, `eyeAnchorProfile`), so the solver calibrates against the avatar's real rest pose and the rendered transform (interpolated entity position, body rotation, scale).
+- Update tracking once per rendered frame with the same interpolated entity position and body yaw the vanilla avatar renderer uses, replacing the previous custom render path.
+- Keep 3/6/10-point modes, tracking-loss fallback, and the Vivecraft arm-hide mixin; add `/celerantvivecraft status` and `/celerantvivecraft tracking` commands.
+- Port the synthetic verification suite to the API delta solver: 14 motion patterns at 3/6/10 points checking length, endpoint, pole, eye placement, and stability.
+
 ## 1.4.0-beta1
 
 - Add optional Vivecraft 26.3-1.3.19 tracking through Architectury API 22.1.7 on Fabric and NeoForge. The local VRM uses the headset and hand controllers, optionally adds waist and feet, and uses knee and elbow positions when Vivecraft reports them.

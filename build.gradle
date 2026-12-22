@@ -15,18 +15,6 @@ allprojects {
 
 tasks.register('buildAll') {
 	group = 'build'
-	description = 'Build all Celerant modules'
-	dependsOn ':api:build', ':common:check', ':fabric:build', ':neoforge:build'
-}
-
-tasks.register('runFabricClientGameTest') {
-	group = 'verification'
-	description = 'Run Fabric client GameTest'
-	dependsOn ':fabric:runClientGameTest'
-}
-
-tasks.register('runNeoForgeClientGameTest') {
-	group = 'verification'
-	description = 'Run NeoForge client GameTest smoke harness'
-	dependsOn ':neoforge:runClientGameTest'
+	description = 'Build all Celerant Vivecraft modules'
+	dependsOn ':common:check', ':fabric:build', ':neoforge:build'
 }

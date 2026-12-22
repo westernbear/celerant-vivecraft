@@ -9,30 +9,24 @@ configurations {
     commonResources {
         canBeResolved = true
     }
-    // ponytail: API classes are shaded into each loader jar; no separate mod jar for the API.
-    apiClasses {
-        canBeResolved = true
-        canBeConsumed = false
-        transitive = false
-    }
 }
 
-tasks.named('jar', Jar) {
-    dependsOn(configurations.apiClasses)
-    from({ configurations.apiClasses.collect { zipTree(it) } }) {
-        exclude 'META-INF/**', 'LICENSE*'
-    }
+def celerantApiPath = providers.gradleProperty('localCelerantApi').getOrElse(
+    "${System.getProperty('user.home')}/.celerant/celerant/celerant-api-26.3-${celerant_version}.jar")
+def celerantApi = files(celerantApiPath)
+if (!celerantApi.singleFile.exists()) {
+    throw new GradleException("Celerant API JAR not found at ${celerantApi.singleFile}. " +
+        "Run .github/scripts/fetch-celerant.sh or pass -PlocalCelerantApi=<path>.")
 }
 
 dependencies {
+    compileOnly celerantApi
     compileOnly(project(':common')) {
         def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
         attributes {
             attribute(loaderAttribute, 'common')
         }
     }
-    implementation(project(':api'))
-    apiClasses(project(':api'))
     commonJava(project(path: ':common', configuration: 'commonJava'))
     commonResources(project(path: ':common', configuration: 'commonResources'))
 }
@@ -65,30 +59,4 @@ repositories {
         url = 'https://api.modrinth.com/maven'
         content { includeGroup 'maven.modrinth' }
     }
-}
-
-def shaderPack = providers.gradleProperty('shaderPack')
-def irisGameTestDir = providers.provider { project.ext.irisGameTestDir as File }
-def prepareIrisGameTest = tasks.register('prepareIrisGameTest') {
-    onlyIf { shaderPack.isPresent() }
-    inputs.file(shaderPack)
-    outputs.dir(irisGameTestDir.map { new File(it, 'shaderpacks') })
-    outputs.file(irisGameTestDir.map { new File(it, 'config/iris.properties') })
-    doLast {
-        def pack = file(shaderPack.get())
-        def runDirectory = irisGameTestDir.get()
-        def packDirectory = new File(runDirectory, 'shaderpacks')
-        if (pack.canonicalFile != new File(packDirectory, pack.name).canonicalFile) {
-            copy {
-                from pack
-                into packDirectory
-            }
-        }
-        def configDirectory = new File(runDirectory, 'config')
-        configDirectory.mkdirs()
-        new File(configDirectory, 'iris.properties').text = "shaderPack=${pack.name}\nenableShaders=true\n"
-    }
-}
-prepareIrisGameTest.configure {
-    mustRunAfter tasks.matching { it.name == 'deleteGameTestRunDir' }
 }

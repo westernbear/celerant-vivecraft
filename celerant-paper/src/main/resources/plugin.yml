@@ -1,6 +1,0 @@
-name: Celerant
-version: '${version}'
-main: io.github.westernbear.celerant.paper.CelerantPaperPlugin
-api-version: '26.3'
-authors: [westernbear]
-description: Relays Celerant VRM avatar ciphertext and locomotion params for shared avatars. Never stores plaintext VRM.

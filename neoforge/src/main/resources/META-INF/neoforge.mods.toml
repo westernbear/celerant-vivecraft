@@ -3,7 +3,7 @@ loaderVersion = "${neoforge_loader_version_range}"
 license = "${license}"
 
 [[mixins]]
-config = "celerant.client.mixins.json"
+config = "celerant_vivecraft.client.mixins.json"
 
 [[mods]]
 modId = "${mod_id}"
@@ -11,7 +11,6 @@ version = "${version}"
 displayName = "${mod_name}"
 authors = "${mod_author}"
 description = '''${description}'''
-logoFile = "assets/celerant/icon.png"
 
 [[dependencies.${mod_id}]]
 modId = "neoforge"
@@ -28,17 +27,10 @@ ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.${mod_id}]]
-modId = "mcgltf"
+modId = "celerant"
 type = "required"
-versionRange = "[${mcgltf_version},)"
+versionRange = "[${celerant_version},)"
 ordering = "AFTER"
-side = "CLIENT"
-
-[[dependencies.${mod_id}]]
-modId = "architectury"
-type = "optional"
-versionRange = "[0,)"
-ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.${mod_id}]]

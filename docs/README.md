@@ -1,59 +1,22 @@
-# Celerant player guide
+# Celerant Vivecraft player guide
 
-Use an existing VRM 0.x or 1.0 avatar in Minecraft Java. Start with [Fabric](#fabric) or [NeoForge](#neoforge), then [try the CC0 sample](#try-a-sample-avatar). See [troubleshooting](#troubleshooting) or the [developer API](../api/README.md) for integration.
+Celerant Vivecraft is an addon that drives a [Celerant](https://github.com/westernbear/celerant) VRM avatar from Vivecraft. Use Minecraft Java **26.3** and **Java 25**.
 
 ## Install
 
-Use Minecraft Java **26.3** and **Java 25**. Select your loader's player JAR under **Assets** on the [latest release](https://github.com/westernbear/celerant-vivecraft/releases). Place that JAR and the dependencies below in your instance's `mods` folder. The `celerant-api-*.jar` is a compile-time dependency for mod developers.
+1. Install **Celerant 1.6.0 or later** for your loader and its dependencies. Follow the [Celerant player guide](https://github.com/westernbear/celerant/blob/main/docs/README.md) to set up Fabric or NeoForge and load an avatar.
+2. Put `Celerant-Vivecraft-Fabric-*.jar` (Fabric) or `Celerant-Vivecraft-NeoForge-*.jar` (NeoForge) in your `mods` folder.
+3. Optional VR support: install [Vivecraft 26.3-1.3.19](https://github.com/Vivecraft/VivecraftMod/releases/tag/26.3-1.3.19) and Architectury API 22.1.7, then calibrate Vivecraft before entering a world.
 
-### Fabric
+## Use
 
-Set up [Fabric Loader 0.19.5 or later](https://fabricmc.net/use/installer/). Install `Celerant-Vivecraft-Fabric-*.jar` with these mods.
+- Load and enable an avatar with Celerant (`V` control center or `/celerant vrm load avatar.vrm` then `/celerant vrm avatar true`).
+- Enter VR. The addon picks up Vivecraft's headset, controllers, and any waist/foot/elbow/knee trackers it reports.
+- Check the mode with `/celerantvivecraft status` and turn tracking off or on for the session with `/celerantvivecraft tracking false` / `true`.
+- Adjust avatar size with `/celerant vrm scale`. Use Vivecraft's third-person mirror or switch to third person to see the full rig.
 
-- [Fabric API 0.169.0+26.3](https://modrinth.com/mod/fabric-api/version/nhe4QKNC)
-- [MCglTF 26.3-2.5.4 for Fabric](https://github.com/westernbear/MCglTF/releases/download/v26.3-2.5.4/MCglTF-Fabric-26.3-2.5.4.jar)
-- [Iris 1.12.3 for Fabric 26.3](https://modrinth.com/mod/iris/version/fvZhQOqk) with [Sodium 0.9.4 for Fabric 26.3](https://modrinth.com/mod/sodium/version/WpLMZKBh)
-- [OneConfig 1.11.2 for Fabric 26.3](https://modrinth.com/mod/oneconfig/version/bLwmVvHA) with [PolyCompose 3.1.5](https://modrinth.com/mod/polycompose/version/m4uSNYKb) and [Fabric Language Kotlin 1.14.4](https://modrinth.com/mod/fabric-language-kotlin/version/5gm6MHc3)
+When tracking is lost (VR inactive or pose unavailable) the addon clears its pose override and Celerant's ordinary animation returns. Without Vivecraft installed the addon does nothing.
 
-Fabric requires Iris and OneConfig for startup. You can leave ShaderPacks disabled when loading an avatar.
+## Limits
 
-1. Enter a world and press `V` to open the **Celerant VRM** control center.
-2. Under **VRM model**, choose a self-contained `.vrm` file and select **Load selected VRM**.
-3. Enable **Replace local player** under **Avatar**. Switch to third person with `F5` to see your model. Use **Unload VRM** to restore your vanilla player.
-
-### NeoForge
-
-Set up [NeoForge 26.3.0.119 or later for Minecraft 26.3](https://projects.neoforged.net/neoforged/neoforge) and install `Celerant-Vivecraft-NeoForge-*.jar` with [MCglTF 26.3-2.5.4 for NeoForge](https://github.com/westernbear/MCglTF/releases/download/v26.3-2.5.4/MCglTF-NeoForge-26.3-2.5.4.jar).
-
-For optional Iris toon shading, add [Iris 1.12.3 for NeoForge 26.3](https://modrinth.com/mod/iris/version/FXnlSFOS) and [Sodium 0.9.4 for NeoForge 26.3](https://modrinth.com/mod/sodium/version/oDyChBjA).
-
-1. Put a self-contained `.vrm` named `avatar.vrm` in `celerant/models/` under your Minecraft instance directory. Create the folder if needed.
-2. Enter a world and run both commands.
-
-   ```text
-   /celerant vrm load avatar.vrm
-   /celerant vrm avatar true
-   ```
-
-3. Switch to third person with `F5` to see your model. Use `/celerant vrm unload` to restore your vanilla player, or `/celerant vrm here` to place a preview at your position.
-
-Both quickstarts change the player model on your client. Separate multiplayer avatar sharing requires a Celerant client (Fabric or NeoForge) and a server running the [Celerant Paper relay](../celerant-paper/README.md).
-
-## Vivecraft tracking
-
-For optional VR tracking, install matched Vivecraft and Architectury API releases and calibrate in Vivecraft. See the [Vivecraft setup and modes](../README.md#setup). Use this edition in place of upstream Celerant.
-
-## Try a sample avatar
-
-[Download Sendagaya Shino](https://opengameart.org/sites/default/files/sendagaya_shino.zip), extract the ZIP, and use the `.vrm` in the quickstart for your loader. Rename it to `avatar.vrm` if you follow the NeoForge commands above. Models by the VRoid Project, released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). [Official model terms](https://vroid.pixiv.help/hc/en-us/articles/4402614652569-Do-VRoid-Studio-s-sample-models-come-with-conditions-of-use) · [Download mirror and attribution](https://opengameart.org/content/vroid-studio-cc0-models)
-
-![Sendagaya Shino in third person with BSL 10.1.9 and the genshin toon style](images/example-shino-bsl.png)
-
-The gallery uses an active Iris ShaderPack and the genshin toon style. The first-avatar steps work with the extracted VRM. See [capture details](images/README.md) and [sidecar tools](examples/sendagaya-shino/README.md) for customizing its materials.
-
-## Troubleshooting
-
-- **Minecraft stops during startup.** Check Java 25 and match all JARs to Minecraft 26.3 and the same loader. Remove duplicate or older Celerant and MCglTF JARs from the instance's `mods` folder.
-- **The Fabric control center stays closed.** Enter a world and check the `V` binding in Minecraft Controls or OneConfig's keybinds. Once open, **Runtime status** shows the loaded model and ShaderPack.
-- **The model loads but the player stays vanilla.** Enable **Replace local player** or run `/celerant vrm avatar true`, then check in third person. Use a self-contained VRM with a humanoid rig. [Model requirements](../README.md#model-compatibility)
-- **A problem persists.** [Report it with your loader, mod versions, and reproduction steps](https://github.com/westernbear/celerant-vivecraft/issues/new?template=bug.yml).
+Finger and face tracking, collision avoidance, and remote avatar tracking are not provided. An avatar with different proportions can miss targets rather than stretch its bones.

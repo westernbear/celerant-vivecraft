@@ -34,7 +34,6 @@ plugins {
 
 rootProject.name = 'celerant-vivecraft'
 includeBuild('build-logic')
-include('api')
 include('common')
 include('fabric')
 include('neoforge')

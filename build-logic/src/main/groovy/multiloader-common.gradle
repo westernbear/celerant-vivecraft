@@ -12,31 +12,11 @@ java {
     withSourcesJar()
 }
 
-repositories {
-    maven {
-        url = 'https://maven.architectury.dev/'
-        content { includeGroup 'dev.architectury' }
-    }
-    maven {
-        name = 'Polyfrost'
-        url = 'https://repo.polyfrost.org/releases'
-        content { includeGroup 'org.polyfrost.oneconfig' }
-    }
-}
-
 dependencies {
     // The loaders recompile common Java. Resolve only API signatures; never bundle VR mods.
-    if (project.name == 'common') {
-        compileOnly("dev.architectury:architectury:${architectury_version}:dev@jar") { transitive = false }
-    } else {
-        compileOnly("dev.architectury:architectury-${project.name}:${architectury_version}") { transitive = false }
-    }
+    // Vivecraft API is optional at runtime and only present on the compile classpath.
     def vivecraftFile = project.name == 'neoforge' ? vivecraft_neoforge_id : vivecraft_fabric_id
     compileOnly("maven.modrinth:vivecraft:${vivecraftFile}") { transitive = false }
-    compileOnly("org.polyfrost.oneconfig:26.3-fabric:${oneconfig_api_version}") { transitive = false }
-    compileOnly("org.polyfrost.oneconfig:config:${oneconfig_api_version}") { transitive = false }
-    compileOnly("org.polyfrost.oneconfig:config-impl:${oneconfig_api_version}") { transitive = false }
-    compileOnly("org.polyfrost.oneconfig:notifications:${oneconfig_api_version}") { transitive = false }
 }
 
 tasks.withType(Jar).configureEach {
@@ -74,7 +54,7 @@ processResources {
             'neoforge_version'             : neoforge_version,
             'neoforge_loader_version_range': neoforge_loader_version_range,
             'java_version'                 : java_version,
-            'mcgltf_version'               : mcgltf_version
+            'celerant_version'             : celerant_version
     ]
 
     var jsonExpandProps = expandProps.collectEntries {

@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "io.github.westernbear.celerant.vivecraft.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"MinecraftRenderMixin",
+		"VivecraftArmMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

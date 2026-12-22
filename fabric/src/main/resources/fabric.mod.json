@@ -8,21 +8,19 @@
 		"${mod_author}"
 	],
 	"license": "${license}",
-	"icon": "assets/celerant/icon.png",
 	"environment": "client",
 	"entrypoints": {
 		"client": [
-			"io.github.westernbear.celerant.client.CelerantFabricClient"
+			"io.github.westernbear.celerant.vivecraft.fabric.VivecraftFabricClient"
 		]
 	},
 	"mixins": [
 		{
-			"config": "celerant.client.mixins.json",
+			"config": "celerant_vivecraft.client.mixins.json",
 			"environment": "client"
 		}
 	],
 	"suggests": {
-		"architectury": ">=22.1.7",
 		"vivecraft": "*"
 	},
 	"depends": {
@@ -30,8 +28,6 @@
 		"minecraft": "~${minecraft_version}",
 		"java": ">=${java_version}",
 		"fabric-api": "*",
-		"mcgltf": ">=${mcgltf_version}",
-		"iris": ">=1.12.3",
-		"oneconfig": ">=1.11.2"
+		"celerant": ">=${celerant_version}"
 	}
 }

@@ -14,27 +14,18 @@ repositories {
 	}
 }
 
+def celerantApiPath = providers.gradleProperty('localCelerantApi').getOrElse(
+	"${System.getProperty('user.home')}/.celerant/celerant/celerant-api-26.3-${celerant_version}.jar")
+def celerantApi = files(celerantApiPath)
+if (!celerantApi.singleFile.exists()) {
+	throw new GradleException("Celerant API JAR not found at ${celerantApi.singleFile}. " +
+		"Run .github/scripts/fetch-celerant.sh or pass -PlocalCelerantApi=<path>.")
+}
+
 dependencies {
-	testImplementation("maven.modrinth:vivecraft:${vivecraft_fabric_id}") { transitive = false }
-	api project(':api')
+	compileOnly celerantApi
+	testRuntimeOnly celerantApi
 	compileOnly "net.fabricmc:sponge-mixin:${sponge_mixin_version}"
-	compileOnly(annotationProcessor('io.github.llamalad7:mixinextras-common:0.5.3'))
-	if (providers.gradleProperty('localMcgltfApi').isPresent()) {
-		def apiJar = files(providers.gradleProperty('localMcgltfApi').get())
-		compileOnly apiJar
-		testRuntimeOnly apiJar
-	} else {
-		compileOnly "com.modularmods.mcgltf:mcgltf-api:${mcgltf_version}"
-		testRuntimeOnly "com.modularmods.mcgltf:mcgltf-api:${mcgltf_version}"
-	}
-	if (providers.gradleProperty('localMcgltfCommon').isPresent()) {
-		def commonJar = files(providers.gradleProperty('localMcgltfCommon').get())
-		compileOnly commonJar
-		testRuntimeOnly commonJar
-	} else {
-		compileOnly "com.modularmods.mcgltf:mcgltf-common-${minecraft_version}:${mcgltf_version}"
-		testRuntimeOnly "com.modularmods.mcgltf:mcgltf-common-${minecraft_version}:${mcgltf_version}"
-	}
 	testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.13.4'
 }
@@ -50,7 +41,6 @@ sourceSets {
 		runtimeClasspath += sourceSets.main.runtimeClasspath
 	}
 }
-
 
 configurations {
 	commonJava {
@@ -85,4 +75,3 @@ sourceSets.configureEach {
 		}
 	}
 }
-
