@@ -9,6 +9,7 @@ import org.joml.Vector3f;
 
 import io.github.westernbear.celerant.vivecraft.VrFrame.Side;
 import io.github.westernbear.celerant.vivecraft.VrFrame.Target;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Analytic retargeter. Rest lengths come from the avatar's raw skeleton profile reported by the
@@ -69,6 +70,10 @@ final class VrSolver {
 	}
 
 	static Result solve(VrFrame frame, Skeleton sk, float walk, float speed) {
+		return solve(frame, sk, walk, speed, null);
+	}
+
+	static Result solve(VrFrame frame, Skeleton sk, float walk, float speed, VrGait gait) {
 		Map<String, Quaternionf> d = new HashMap<>();
 		Vector3f hipsDelta = new Vector3f();
 		Target waist = frame.waist();
@@ -99,10 +104,10 @@ final class VrSolver {
 		float front = frame.vrm0() ? -1f : 1f;
 		float stride = Float.isFinite(speed) ? Math.clamp(speed, 0f, 1f) : 0f;
 		float phase = Float.isFinite(walk) ? walk * .6662f : 0f;
-		solveSide(frame.left(), "left", -1, front, frame.floor(), phase, stride, torso, pelvis, sk, d,
-			hipsDelta);
-		solveSide(frame.right(), "right", 1, front, frame.floor(), phase, stride, torso, pelvis, sk, d,
-			hipsDelta);
+		solveSide(frame, frame.left(), "left", -1, front, frame.floor(), phase, stride, torso, pelvis, sk, d,
+			hipsDelta, gait);
+		solveSide(frame, frame.right(), "right", 1, front, frame.floor(), phase, stride, torso, pelvis, sk, d,
+			hipsDelta, gait);
 		LinkedHashMap<String, float[]> rotations = new LinkedHashMap<>();
 		for (String bone : DRIVEN) {
 			Quaternionf delta = d.get(bone);
@@ -153,9 +158,9 @@ final class VrSolver {
 		torso.premul(correction);
 	}
 
-	private static void solveSide(Side side, String prefix, int sign, float front, float floor,
+	private static void solveSide(VrFrame frame, Side side, String prefix, int sign, float front, float floor,
 			float phase, float stride, Quaternionf torso, Quaternionf pelvis, Skeleton sk,
-			Map<String, Quaternionf> d, Vector3f hipsDelta) {
+			Map<String, Quaternionf> d, Vector3f hipsDelta, VrGait gait) {
 		String upperArm = prefix + "UpperArm";
 		String lowerArm = prefix + "LowerArm";
 		String hand = prefix + "Hand";
@@ -183,15 +188,87 @@ final class VrSolver {
 		} else {
 			// In three-point mode these are procedural foot targets, not tracker data.
 			Vector3f hipsPos = new Vector3f(sk.rest("hips")).add(hipsDelta);
-			float step = sign * stride * (new Vector3f(sk.rest(lowerLeg)).sub(sk.rest(upperLeg)).length()
-				+ new Vector3f(sk.rest(foot)).sub(sk.rest(lowerLeg)).length());
-			Vector3f target = new Vector3f(sk.rest(foot)).sub(sk.rest("hips")).rotate(pelvis).add(hipsPos);
-			target.y = Math.min(legRoot.y - .06f,
-				floor + sk.rest(foot).y + Math.max(0, step * (float) Math.sin(phase)) * .12f);
-			target.z += front * step * (float) Math.cos(phase) * .28f;
+			float legLength = new Vector3f(sk.rest(lowerLeg)).sub(sk.rest(upperLeg)).length()
+				+ new Vector3f(sk.rest(foot)).sub(sk.rest(lowerLeg)).length();
+			float step = sign * stride * legLength;
+			Vector3f target = gait != null
+				? plantedTarget(frame, sk, gait, prefix, sign, front, floor, phase, stride, pelvis,
+					hipsPos, legRoot, upperLeg, lowerLeg, foot)
+				: steppedTarget(sk, hipsPos, foot, pelvis, legRoot, floor, step, phase, front);
 			solveChain(sk, d, hipsDelta, upperLeg, lowerLeg, foot, target, knee, false);
 			d.put(foot, new Quaternionf(pelvis));
 		}
+	}
+
+	/** Legacy step formula: a sinusoidal swing whose stance phase slides (used without gait state). */
+	private static Vector3f steppedTarget(Skeleton sk, Vector3f hipsPos, String foot, Quaternionf pelvis,
+			Vector3f legRoot, float floor, float step, float phase, float front) {
+		Vector3f target = new Vector3f(sk.rest(foot)).sub(sk.rest("hips")).rotate(pelvis).add(hipsPos);
+		target.y = Math.min(legRoot.y - .06f,
+			floor + sk.rest(foot).y + Math.max(0, step * (float) Math.sin(phase)) * .12f);
+		target.z += front * step * (float) Math.cos(phase) * .28f;
+		return target;
+	}
+
+	/**
+	 * World-space planting for the procedural gait. A stance foot holds the world position it
+	 * landed on; a swing foot eases from that anchor forward by one stride and lands ahead of it.
+	 * When the anchor drifts too far from the pelvis (teleport, tracking reacquisition) it is
+	 * re-planted at the pelvis-relative rest position.
+	 */
+	private static Vector3f plantedTarget(VrFrame frame, Skeleton sk, VrGait gait, String prefix,
+			int sign, float front, float floor, float phase, float stride, Quaternionf pelvis,
+			Vector3f hipsPos, Vector3f legRoot, String upperLeg, String lowerLeg, String foot) {
+		float legLength = new Vector3f(sk.rest(lowerLeg)).sub(sk.rest(upperLeg)).length()
+			+ new Vector3f(sk.rest(foot)).sub(sk.rest(lowerLeg)).length();
+		float step = Math.abs(sign * stride) * legLength;
+		float phaseSide = phase + (sign < 0 ? 0.0F : (float) Math.PI);
+		float cycle = ((phaseSide % ((float) (Math.PI * 2))) + (float) (Math.PI * 2))
+			% (float) (Math.PI * 2);
+		float u = cycle / (float) (Math.PI * 2);
+		boolean swing = u < 0.5F;
+		Vec3 pelvisWorld = frame.toWorld(hipsPos);
+		Vec3 anchor = gait.anchor(prefix);
+		if (anchor == null || VrGait.distanceXZ(anchor, pelvisWorld) > legLength * frame.scale() * 1.2F) {
+			anchor = restAnchor(frame, sk, pelvis, hipsPos, foot, floor);
+			gait.anchor(prefix, anchor);
+		}
+		if (!swing) {
+			Vector3f model = frame.toModel(new Vec3(anchor.x, pelvisWorld.y, anchor.z));
+			model.y = floor + sk.rest(foot).y;
+			return model;
+		}
+		float progress = u * 2.0F;
+		float ease = progress * progress * (3.0F - 2.0F * progress);
+		float strideWorld = step * 0.56F * frame.scale();
+		Vec3 forward = forwardWorld(frame, front, hipsPos);
+		double x = anchor.x + forward.x * strideWorld * ease;
+		double z = anchor.z + forward.z * strideWorld * ease;
+		Vector3f model = frame.toModel(new Vec3(x, pelvisWorld.y, z));
+		model.y = Math.min(legRoot.y - .06f,
+			floor + sk.rest(foot).y + Math.max(0, step * (float) Math.sin(Math.PI * progress)) * .12f);
+		if (progress >= 1.0F - 1.0E-3F) {
+			gait.anchor(prefix, new Vec3(x, pelvisWorld.y, z));
+		}
+		return model;
+	}
+
+	/** Avatar forward direction on the ground plane in world space. */
+	private static Vec3 forwardWorld(VrFrame frame, float front, Vector3f hipsPos) {
+		Vec3 base = frame.toWorld(hipsPos);
+		Vec3 ahead = frame.toWorld(new Vector3f(hipsPos).add(0, 0, front));
+		double x = ahead.x - base.x;
+		double z = ahead.z - base.z;
+		double length = Math.sqrt(x * x + z * z);
+		return length > 1.0E-6 ? new Vec3(x / length, 0, z / length) : new Vec3(0, 0, 1);
+	}
+
+	private static Vec3 restAnchor(VrFrame frame, Skeleton sk, Quaternionf pelvis, Vector3f hipsPos,
+			String foot, float floor) {
+		Vector3f rest = new Vector3f(sk.rest(foot)).sub(sk.rest("hips")).rotate(pelvis).add(hipsPos);
+		rest.y = floor + sk.rest(foot).y;
+		Vec3 world = frame.toWorld(rest);
+		return new Vec3(world.x, world.y, world.z);
 	}
 
 	/** Law of cosines in the target/pole plane. Returns the joint relative to its root. */

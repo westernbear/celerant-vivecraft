@@ -12,7 +12,8 @@ import net.minecraft.world.phys.Vec3;
  * {@code world = playerPos + scale * R_y(180 - bodyRot) * canonical}. Device coordinates arrive in
  * Minecraft world space; solver targets are glTF model units relative to the model origin.
  */
-record VrFrame(float scale, boolean vrm0, float floor, Target head, Target waist, Side left, Side right) {
+record VrFrame(float scale, boolean vrm0, float floor, Vec3 origin, Quaternionf worldToGltf,
+		Target head, Target waist, Side left, Side right) {
 	record Sample(Vec3 pos, Quaternionf rotation) {}
 	record Devices(Sample hand, Sample elbow, Sample knee, Sample foot) {}
 	record Target(Vector3f pos, Quaternionf rotation) {}
@@ -45,13 +46,27 @@ record VrFrame(float scale, boolean vrm0, float floor, Target head, Target waist
 			l = new Side(l.hand, null, null, null);
 			r = new Side(r.hand, null, null, null);
 		}
-		return new VrFrame(scale, vrm0, 0.0F, hmd, hips, l, r);
+		return new VrFrame(scale, vrm0, 0.0F, playerPos, worldToGltf, hmd, hips, l, r);
 	}
 
 	String mode() {
 		if (waist == null) return "3-point (legs estimated)";
 		return left.knee != null && right.knee != null && left.elbow != null && right.elbow != null
 			? "10-point" : "6-point";
+	}
+
+	/** Converts a world position into glTF model space. */
+	Vector3f toModel(Vec3 world) {
+		Vec3 d = world.subtract(origin);
+		Vector3f p = new Vector3f((float) d.x, (float) d.y, (float) d.z).div(scale).rotate(worldToGltf);
+		return p.isFinite() ? p : new Vector3f();
+	}
+
+	/** Converts a glTF model position into world space. */
+	Vec3 toWorld(Vector3f gltf) {
+		Quaternionf gltfFromWorld = worldToGltf.conjugate(new Quaternionf());
+		Vector3f p = new Vector3f(gltf).rotate(gltfFromWorld).mul(scale);
+		return new Vec3(p.x + origin.x, p.y + origin.y, p.z + origin.z);
 	}
 
 	private static boolean valid(Sample s) {

@@ -76,20 +76,39 @@ Implemented in this addon:
 - Model-space conversion using the rendered transform: interpolated entity position, body yaw and
   Celerant scale, updated once per rendered frame.
 - 3-point pelvis height/tilt estimate from headset height and orientation; measured waist/feet and
-  joint hints when trackers exist; procedural step targets otherwise.
+  joint hints when trackers exist.
+- One Euro device smoothing (`OneEuroFilter`, min cutoff 2 Hz, beta 1.5; `/celerantvivecraft filter`).
+- World-space foot planting for the procedural three-point gait (`VrGait`; stance feet hold their
+  landing point, swing feet ease forward by one stride).
+- Localhost OSC link (`SidecarLink`, `/celerantvivecraft sidecar`) that sends world-space device
+  poses to the sidecar and listens for its heartbeat; the analytic solver resumes on timeout.
+- Replay benchmark (`VrReplayBenchTest`, `scripts/vr_replay_bench.py`). Measured on the in-repo
+  corpus with 5 mm / 0.5 degree sensor noise (MPJPE cm; raw -> One Euro filtered):
+  10-point upper 0.92 -> 2.53, feet 0.86 -> 2.38, velocity error 41.8 -> 9.2 cm/s;
+  6-point upper 4.42 -> 4.99, feet 0.86 -> 2.37, velocity error 41.9 -> 9.7 cm/s;
+  3-point upper 10.22 -> 10.45 (lower body is procedural). Planted stance foot skating drops from
+  0.048 model units/frame (legacy step formula) to 0.000 with `VrGait`.
 
-Sidecar design (adapter interface; prototype in `scripts/vr_mocap_helper.py`):
+Sidecar (`scripts/vr_mocap_helper.py`, prototype-grade adapters):
 
 ```text
-Vivecraft devices -> Celerant Vivecraft addon --OSC/UDP--> vr_mocap_helper.py
-    -> MocapEngine (ARDY | MotionBricks) -> full-body joint rotations
+Vivecraft devices -> Celerant Vivecraft addon --OSC/UDP 39600--> vr_mocap_helper.py
+    -> MocapEngine (ardy | motionbricks | passthrough) -> full-body joint rotations
     --VMC /VMC/Ext/Bone/Pos--> Celerant VMC receiver -> avatar pose
 ```
 
+- `passthrough` forwards device rotations to matching bones and is self-tested without a model.
+- `ardy` loads the SOMA streaming model (nv-tlabs/ardy), keeps the motion history, builds
+  end-effector constraints from the VR devices, runs `autoregressive_step`, and decodes SOMA global
+  rotations to VRM bones. It requires the ARDY checkout, CUDA PyTorch and a Hugging Face login for
+  the gated text encoder. Constraint mask encoding depends on the installed ARDY version's
+  `ardy.constraints` API; the adapter raises a clear error if the API differs from the reference
+  demo (`compute_constraint_mask`).
+- `motionbricks` uses the `GeneratedMotionPlayer` runtime API (SOMA ONNX/TensorRT) and converts
+  sampled local SOMA transforms to global rotations for VMC. Exact VR end-effector retargeting onto
+  SOMA target poses is left as the documented next step.
 - The helper is optional, user-installed, listens on localhost only and ships no model binaries.
-- Celerant's VMC receiver already applies `/VMC/Ext/Bone/Pos` deltas with rest calibration; the
-  analytic solver is used whenever the helper is not running or times out.
-- ARDY (PyTorch/CUDA) and MotionBricks (ONNX/TensorRT) share one `MocapEngine` interface so either
-  backend can be selected without touching the mod.
-- Licensing: Kimodo/ARDY are Apache-2.0; MotionBricks model terms allow commercial and
-  non-commercial motion generation. The helper downloads models itself and is not redistributed.
+- Licensing: ARDY code is Apache-2.0 with model weights under the NVIDIA Open Model Agreement;
+  MotionBricks code is Apache-2.0 with models under the NVIDIA Open Model Agreement.
+- Not validated end-to-end here: ARDY/MotionBricks inference needs their environments, GPU models
+  and (for ARDY) gated text-encoder access, which are not available in this workspace.

@@ -14,17 +14,19 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Samples Vivecraft's interpolated VR pose for the tracking solver. No optional Vivecraft or
- * Architectury types appear in the signatures of this outer class, so desktop-only clients can
- * load the addon without either mod on the classpath.
+ * Samples Vivecraft's interpolated VR pose in world space. No optional Vivecraft or Architectury
+ * types appear in the signatures of this outer class, so desktop-only clients can load the addon
+ * without either mod on the classpath.
  */
 final class VivecraftTracking {
+	record Samples(Sample head, Devices left, Devices right, Sample waist, String mode) {}
+
 	private boolean installed;
 	private boolean enabled = true;
 	private boolean warned;
 	private String state = "inactive";
 	private Object poseKey;
-	private VrFrame frame;
+	private Samples samples;
 
 	void initialize(Platform platform) {
 		try {
@@ -47,7 +49,7 @@ final class VivecraftTracking {
 
 	void clear() {
 		poseKey = null;
-		frame = null;
+		samples = null;
 		if (installed) state = "VR inactive";
 	}
 
@@ -56,14 +58,13 @@ final class VivecraftTracking {
 	}
 
 	/**
-	 * Current frame in the rendered avatar's model space, or null when VR is inactive or the
-	 * pose is unavailable. {@code playerPos} is the interpolated entity position (feet) and
-	 * {@code bodyRot} the interpolated body yaw in degrees.
+	 * Current world-space device samples, or null when VR is inactive or the pose is unavailable.
+	 * The caller converts them into model-space targets for the current frame.
 	 */
-	VrFrame view(boolean vrm0, float scale, Vec3 playerPos, float bodyRot) {
+	Samples sample() {
 		if (!installed || !enabled) return null;
 		try {
-			return Source.sample(this, vrm0, scale, playerPos, bodyRot);
+			return Source.sample(this);
 		} catch (LinkageError | RuntimeException failure) {
 			unavailable(failure);
 			return null;
@@ -81,8 +82,7 @@ final class VivecraftTracking {
 	}
 
 	static class Source {
-		static VrFrame sample(VivecraftTracking tracking, boolean vrm0, float scale, Vec3 playerPos,
-				float bodyRot) {
+		static Samples sample(VivecraftTracking tracking) {
 			VRClientAPI client = VRClientAPI.instance();
 			if (!client.isVRActive()) {
 				tracking.clear();
@@ -94,22 +94,20 @@ final class VivecraftTracking {
 			// No stale pose is reused after loss of tracking.
 			if (pose == null || pose != tracking.poseKey) {
 				tracking.poseKey = pose;
-				tracking.frame = null;
-				if (pose != null) {
-					tracking.frame = read(pose, renderer, vrm0, scale, playerPos, bodyRot);
-				}
-				tracking.state = tracking.frame == null ? "pose unavailable" : tracking.frame.mode();
+				tracking.samples = pose == null ? null : read(pose, renderer);
+				tracking.state = tracking.samples == null ? "pose unavailable" : tracking.samples.mode();
 			}
-			return tracking.frame;
+			return tracking.samples;
 		}
 
-		static VrFrame read(VRPose pose, VRRenderingAPI renderer, boolean vrm0, float scale,
-				Vec3 playerPos, float bodyRot) {
+		static Samples read(VRPose pose, VRRenderingAPI renderer) {
 			FBTMode mode = pose.getFBTMode();
 			boolean full = mode == FBTMode.ARMS_LEGS || mode == FBTMode.WITH_JOINTS;
 			boolean joints = mode == FBTMode.WITH_JOINTS;
 			Sample main = hand(pose, renderer, InteractionHand.MAIN_HAND);
 			Sample off = hand(pose, renderer, InteractionHand.OFF_HAND);
+			Sample head = part(pose, VRBodyPart.HEAD);
+			if (main == null || off == null) return null;
 			Devices left = new Devices(pose.isLeftHanded() ? main : off,
 				joints ? part(pose, VRBodyPart.LEFT_ELBOW) : null,
 				joints ? part(pose, VRBodyPart.LEFT_KNEE) : null,
@@ -118,8 +116,10 @@ final class VivecraftTracking {
 				joints ? part(pose, VRBodyPart.RIGHT_ELBOW) : null,
 				joints ? part(pose, VRBodyPart.RIGHT_KNEE) : null,
 				full ? part(pose, VRBodyPart.RIGHT_FOOT) : null);
-			return VrFrame.create(part(pose, VRBodyPart.HEAD), left, right,
-				full ? part(pose, VRBodyPart.WAIST) : null, vrm0, scale, playerPos, bodyRot);
+			Sample waist = full ? part(pose, VRBodyPart.WAIST) : null;
+			String modeText = waist == null ? "3-point (legs estimated)"
+				: joints ? "10-point" : "6-point";
+			return new Samples(head, left, right, waist, modeText);
 		}
 
 		private static Sample hand(VRPose pose, VRRenderingAPI renderer, InteractionHand hand) {

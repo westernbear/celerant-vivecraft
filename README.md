@@ -24,15 +24,25 @@ Tracking loss clears the override and returns to ordinary Celerant animation; it
 ```text
 /celerantvivecraft status
 /celerantvivecraft tracking true|false
+/celerantvivecraft filter true|false
+/celerantvivecraft sidecar true|false [sendPort] [listenPort]
 ```
 
 ## How it works
 
-Every rendered frame the addon samples Vivecraft's interpolated VR pose, converts the device positions and rotations into the avatar's rendered model space (interpolated entity position, body rotation, and Celerant's scale), and runs an analytic two-bone IK solver against the avatar's real rest skeleton reported by `VrmAvatarHandle.rawSkeletonProfile()`. The solve is applied through `VrmAvatarHandle.setTrackingPose(...)` as parent-rest-space quaternion deltas plus a model-space hips translation, so Celerant keeps rendering the avatar, its spring bones, and its shaders; the headset is placed on the VRM first-person eye anchor (`eyeAnchorProfile()`).
+Every rendered frame the addon samples Vivecraft's interpolated VR pose, optionally smooths the raw world-space device samples with a One Euro filter (adaptive low-pass; reduces jitter at rest while keeping fast motions responsive), converts the device positions and rotations into the avatar's rendered model space (interpolated entity position, body rotation, and Celerant's scale), and runs an analytic two-bone IK solver against the avatar's real rest skeleton reported by `VrmAvatarHandle.rawSkeletonProfile()`. In three-point mode the procedural feet are planted in world space so stance feet do not skate. The solve is applied through `VrmAvatarHandle.setTrackingPose(...)` as parent-rest-space quaternion deltas plus a model-space hips translation, so Celerant keeps rendering the avatar, its spring bones, and its shaders; the headset is placed on the VRM first-person eye anchor (`eyeAnchorProfile()`).
+
+## Motion-completion sidecar (optional)
+
+`scripts/vr_mocap_helper.py` is an optional localhost sidecar that can replace the analytic lower body with a learned motion model:
+
+- Enable it in game with `/celerantvivecraft sidecar true` (the addon sends world-space device poses to UDP 39600 and listens for heartbeats on 39601).
+- Run `python scripts/vr_mocap_helper.py --engine passthrough` to verify the OSC/VMC plumbing, `--engine ardy` for NVIDIA ARDY (streaming, sparse end-effector constraints) or `--engine motionbricks` for NVIDIA MotionBricks (ONNX/TensorRT in-betweening). Model binaries are not shipped; see `docs/vr-mocap-research.md` for setup.
+- While heartbeats arrive the addon stands down and the sidecar drives the avatar through Celerant's VMC receiver; when heartbeats stop the analytic solver takes over again.
 
 ## Verification and limits
 
-The common test suite drives 14 motion patterns at 3, 6, and 10 points through the solver with forward-kinematics-generated targets and checks bone-length preservation, endpoint accuracy, pole/joint accuracy, eye-anchor placement, and frame-to-frame stability. These are synthetic model-unit tests, not physical headset measurements. Finger and face tracking, collision avoidance, and remote avatar tracking are not provided. An avatar with different proportions can miss targets rather than stretch its bones.
+The common test suite drives 14 motion patterns at 3, 6, and 10 points through the solver with forward-kinematics-generated targets and checks bone-length preservation, endpoint accuracy, pole/joint accuracy, eye-anchor placement, and frame-to-frame stability. `VrReplayBenchTest` adds a virtual-sensor replay benchmark in the style of the sparse VR tracking literature (5 mm / 0.5 degree sensor noise, MPJPE in cm, velocity error, foot skating) and `scripts/vr_replay_bench.py` emits the same replay format from the built-in corpus or AMASS sequences (smplx) and can stream device frames to a running addon over OSC. These are synthetic and dataset-driven tests, not physical headset measurements. Finger and face tracking, collision avoidance, and remote avatar tracking are not provided. An avatar with different proportions can miss targets rather than stretch its bones.
 
 ## Building
 

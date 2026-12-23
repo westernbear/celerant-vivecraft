@@ -59,8 +59,9 @@ class VrMotionTest {
 			var left = frame.left();
 			var right = frame.right();
 			if (i == 29) {
-				frame = new VrFrame(frame.scale(), frame.vrm0(), frame.floor(), frame.head(),
-					frame.waist(), new Side(left.hand(), null, null, left.foot()), right);
+				frame = new VrFrame(frame.scale(), frame.vrm0(), frame.floor(), frame.origin(),
+					frame.worldToGltf(), frame.head(), frame.waist(),
+					new Side(left.hand(), null, null, left.foot()), right);
 				assertEquals("6-point", frame.mode());
 			}
 			if (i == 30) frame = generate(Motion.SHIFT, i, 3);

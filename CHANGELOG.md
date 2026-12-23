@@ -7,6 +7,8 @@
 - Update tracking once per rendered frame with the same interpolated entity position and body yaw the vanilla avatar renderer uses, replacing the previous custom render path.
 - Keep 3/6/10-point modes, tracking-loss fallback, and the Vivecraft arm-hide mixin; add `/celerantvivecraft status` and `/celerantvivecraft tracking` commands.
 - Port the synthetic verification suite to the API delta solver: 14 motion patterns at 3/6/10 points checking length, endpoint, pole, eye placement, and stability.
+- Add One Euro device smoothing (`/celerantvivecraft filter`), world-space foot planting for the 3-point procedural gait (anti-skating), and a localhost OSC sidecar link with heartbeat handoff (`/celerantvivecraft sidecar`).
+- Implement the motion-completion sidecar prototype (`scripts/vr_mocap_helper.py`) with passthrough, NVIDIA ARDY and NVIDIA MotionBricks engine adapters, plus a virtual-sensor replay benchmark (`VrReplayBenchTest`, `scripts/vr_replay_bench.py`) with MPJPE, velocity-error and foot-skating metrics and an AMASS loader.
 
 ## 1.4.0-beta1
 
