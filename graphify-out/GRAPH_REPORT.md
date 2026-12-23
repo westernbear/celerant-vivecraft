@@ -1,16 +1,16 @@
-# Graph Report - celerant-vivecraft  (2026-12-22)
+# Graph Report - celerant-vivecraft  (2026-12-23)
 
 ## Corpus Check
-- 93 files · ~67,002 words
+- 102 files · ~75,670 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 1356 nodes · 2202 edges · 229 communities (106 shown, 123 thin omitted)
-- Extraction: 91% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 186 edges (avg confidence: 0.78)
+- 1513 nodes · 2584 edges · 218 communities (102 shown, 116 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 204 edges (avg confidence: 0.78)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4717a4c6`
+- Built from commit: `b244d5bf`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -29,31 +29,23 @@
 - Worldgen JSON Validation
 - Minecraft Commands Reference
 - Gson and Minecraft Types
-- .read
 - CI Build Workflow
-- Public API Interfaces
 - Minified JS Bundle A
 - Minified JS Bundle B
 - arraylist
 - Radial Menu Actions
 - Research run 2026-12-15 10:58 — VRM + Iris toon performance
-- Config Toon Toggles
 - Datapack Model Validation
 - Remote Cache Management
 - Toon Style Profiles
-- .register
-- VivecraftArmMixin.java
 - Hardened Avatar Upload
-- Platform
 - Implementation run 2026-12-15 11:20 — P0/P1/P4
-- VRM JSON Parsing Helpers
 - Celerant Config Screen
 - Publishing Gradle Patterns
 - Bone Cloth Simulator
 - docs/curseforge.html CurseForge description
 - Test Layout Validation
 - Celerant API Facade
-- NeoForge Lifecycle Events
 - Minified JS Bundle C
 - Minified JS Bundle D
 - Radial Menu Document Concepts
@@ -171,7 +163,6 @@
 - Toon Run Pack Script
 - Workflow Snippet Validation
 - Research PASS Gate
-- Warudo Layering Concepts
 - Release Script
 - Toon Preflight Script
 - NeoForge Toon Run Script
@@ -184,7 +175,6 @@
 - Paper Settings Script
 - lightcoordsutil
 - linkoption
-- list
 - locale
 - meshmodel
 - meshprimitivemodel
@@ -215,7 +205,6 @@
 - serviceloader
 - sharedsuggestionprovider
 - slider
-- standardcharsets
 - standardcopyoption
 - standardopenoption
 - stringargumenttype
@@ -238,16 +227,16 @@
 - worldpresets
 
 ## God Nodes (most connected - your core abstractions)
-1. `README.md Celerant VRM for Minecraft` - 18 edges
-2. `evaluateFilter()` - 17 edges
-3. `TrackingController` - 17 edges
-4. `VrFrame` - 17 edges
-5. `Sample` - 17 edges
-6. `Motion` - 17 edges
-7. `Minecraft Modding Skill` - 16 edges
-8. `VrTrackingTest` - 15 edges
-9. `Minecraft Plugin Development Skill (Paper/Bukkit plugins)` - 15 edges
-10. `evaluateFilter()` - 14 edges
+1. `Sample` - 30 edges
+2. `TrackingController` - 27 edges
+3. `Devices` - 23 edges
+4. `VrFrame` - 22 edges
+5. `Skeleton` - 19 edges
+6. `VrSolver` - 18 edges
+7. `README.md Celerant VRM for Minecraft` - 18 edges
+8. `evaluateFilter()` - 17 edges
+9. `Motion` - 17 edges
+10. `Motion` - 16 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Rendering change evidence requirements` --semantically_similar_to--> `ToonShader capture protocol`  [INFERRED] [semantically similar]
@@ -305,27 +294,27 @@
 - **Vivi Representative VRM Avatar Documentation Example** — docs_images_example_vivi_portrait_vivi_portrait, docs_images_example_vivi_portrait_vivi_vrm_avatar, docs_images_example_vivi_portrait_green_white_maid_style_outfit [INFERRED 0.85]
 - **Face UV Layout of Material 7 Light Map** — docs_examples_sendagaya_shino_sendagaya_toon_light_7_face_uv_island, docs_examples_sendagaya_shino_sendagaya_toon_light_7_eye_regions, docs_examples_sendagaya_shino_sendagaya_toon_light_7_mouth_slit [INFERRED 0.95]
 
-## Communities (229 total, 123 thin omitted)
+## Communities (218 total, 116 thin omitted)
 
 ### Community 0 - "VRM Runtime Core"
-Cohesion: 0.43
-Nodes (5): at, CallbackInfo, Inject, Mixin, MinecraftRenderMixin
+Cohesion: 0.31
+Nodes (9): Ft(), Ht(), lookupMappingTag(), lookupScalarTag(), lookupSequenceTag(), Mt(), Nt(), Ot() (+1 more)
 
 ### Community 1 - "Toon Assets Python Tooling"
-Cohesion: 0.11
-Nodes (20): argparse, Pose, ArdyEngine, decode_osc(), DeviceState, encode_bone_pos(), encode_osc(), main() (+12 more)
+Cohesion: 0.07
+Nodes (32): argparse, ArdyEngine, decode_osc(), DeviceState, encode_alive(), encode_bone_pos(), encode_osc(), main() (+24 more)
 
 ### Community 3 - ".solve"
-Cohesion: 0.38
-Nodes (4): Quaternionf, Vector3f, Skeleton, VrSolver
+Cohesion: 0.08
+Nodes (35): Devices, Quaternionf, Vec3, Vector3f, Sample, Side, Space, Target (+27 more)
 
 ### Community 4 - "Minecraft Rendering Types"
-Cohesion: 0.14
-Nodes (8): TrackingController, Result, Event, Minecraft, mth, path, vec3, VrmAvatarHandle
+Cohesion: 0.06
+Nodes (19): at, CallbackInfo, Inject, Mixin, MinecraftRenderMixin, SidecarLink, TrackingController, Samples (+11 more)
 
 ### Community 5 - "API Lifecycle and Spring State"
-Cohesion: 0.29
-Nodes (6): Devices, Quaternionf, Test, Vector3f, VrTrackingTest, linkedhashmap
+Cohesion: 0.46
+Nodes (3): Quaternionf, Test, OneEuroFilterTest
 
 ### Community 6 - "Worldgen Validation Scripts"
 Cohesion: 0.11
@@ -336,12 +325,12 @@ Cohesion: 0.06
 Nodes (40): Brigadier Command Registration via LifecycleEvents.COMMANDS, Dual plugin.yml + paper-plugin.yml Descriptor Compatibility, Paper-Only Plugins and Commands Reference, Adventure Component, MiniMessage, Title and ActionBar Patterns, BukkitScheduler Sync/Async Patterns (never block main thread), BukkitRunnable Task-Local Cancellation, Folia Schedulers by Ownership (player/region/global/async), Paper-Specific Runtime APIs (async chunks, item meta, profiles, soft-dependencies) (+32 more)
 
 ### Community 9 - "js-yaml Minified Copy A"
-Cohesion: 0.08
-Nodes (27): Ae(), be(), constructor(), ct(), de(), dt(), $e(), fe() (+19 more)
-
-### Community 10 - "js-yaml Minified Copy B"
 Cohesion: 0.09
 Nodes (26): Ae(), be(), bi(), constructor(), de(), dt(), $e(), fe() (+18 more)
+
+### Community 10 - "js-yaml Minified Copy B"
+Cohesion: 0.10
+Nodes (20): Ae(), be(), constructor(), de(), dt(), $e(), fe(), ge() (+12 more)
 
 ### Community 11 - "Worldgen JSON Validation"
 Cohesion: 0.07
@@ -352,20 +341,12 @@ Cohesion: 0.06
 Nodes (37): Bossbar and Team Commands, Minecraft Command Reference (version-scoped families), execute Command Chain (context modifiers, conditions, store), 26.3 execute if/unless slots and items Conditions, Item and Inventory Commands (give/clear/item replace/modify, components), NBT Path Syntax for Entity, Block and Storage Data, Schedule, Attribute, Effect, Particle and Sound Commands, Scoreboards: Objectives, Displays, Player Scores and Operations (+29 more)
 
 ### Community 13 - "Gson and Minecraft Types"
-Cohesion: 0.17
-Nodes (12): ArgumentType, boolargumenttype, clientcommandregistrationcallback, clientcommands, ClientModInitializer, clientplayconnectionevents, Source, VivecraftFabricClient (+4 more)
-
-### Community 14 - ".read"
-Cohesion: 0.28
-Nodes (7): Vec3, Source, VivecraftTracking, InteractionHand, VRBodyPart, VRPose, VRRenderingAPI
+Cohesion: 0.06
+Nodes (33): ArgumentType, boolargumenttype, clientcommandregistrationcallback, clientcommands, ClientModInitializer, clientplayconnectionevents, clientplayernetworkevent, CommandDispatcher (+25 more)
 
 ### Community 15 - "CI Build Workflow"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (15): Motion, BACK, BOW, CHEST_TWIST, CROSS, KNEEL, NOD_ROLL, PRONE (+7 more)
-
-### Community 16 - "Public API Interfaces"
-Cohesion: 0.27
-Nodes (7): Quaternionf, Test, Vector3f, Metrics, VrMotionTest, hashmap, map
 
 ### Community 17 - "Minified JS Bundle A"
 Cohesion: 0.15
@@ -375,13 +356,13 @@ Nodes (34): an(), bn(), cn(), dn(), En(), F(), fn(), G() (+26 more)
 Cohesion: 0.15
 Nodes (34): an(), bn(), cn(), dn(), En(), F(), fn(), G() (+26 more)
 
+### Community 19 - "arraylist"
+Cohesion: 0.19
+Nodes (7): arraylist, Decoded, OscCodec, Test, OscCodecTest, list, standardcharsets
+
 ### Community 21 - "Research run 2026-12-15 10:58 — VRM + Iris toon performance"
 Cohesion: 0.40
 Nodes (4): Facts the new report is built on, Ranked plan (short form), Research run 2026-12-15 10:58 — VRM + Iris toon performance, Verification status
-
-### Community 22 - "Config Toon Toggles"
-Cohesion: 0.47
-Nodes (8): Quaternionf, Vec3, Vector3f, Sample, Side, Space, Target, VrFrame
 
 ### Community 23 - "Datapack Model Validation"
 Cohesion: 0.21
@@ -395,14 +376,6 @@ Nodes (9): Ft(), Ht(), lookupMappingTag(), lookupScalarTag(), lookupSequenceTag(
 Cohesion: 0.29
 Nodes (6): Cautions, Continue this work on another machine, Remaining work, Restore, State, Verify
 
-### Community 26 - ".register"
-Cohesion: 0.33
-Nodes (3): CommandDispatcher, VivecraftCommands, Override
-
-### Community 27 - "VivecraftArmMixin.java"
-Cohesion: 0.48
-Nodes (5): CallbackInfo, Inject, Mixin, VivecraftArmMixin, Pseudo
-
 ### Community 28 - "Hardened Avatar Upload"
 Cohesion: 0.29
 Nodes (6): 1. Warudo capabilities, 2. NVIDIA Kimodo family, 3. Hardware-free validation at hardware level, 4. Calibration and sidecar architecture, VR mocap research: Warudo, Kimodo-family motion models, and hardware-free validation, Ways to use Kimodo/ARDY/MotionBricks to complement VR
@@ -410,10 +383,6 @@ Nodes (6): 1. Warudo capabilities, 2. NVIDIA Kimodo family, 3. Hardware-free val
 ### Community 30 - "Implementation run 2026-12-15 11:20 — P0/P1/P4"
 Cohesion: 0.22
 Nodes (8): Final follow-up (2026-12-15) - optional half-res rim + 3-pack sign-off, Handoff machine (2026-12-15) - P3-P10 landed, Handoff machine (2026-12-15, Windows 11) - P2b landed, Implementation run 2026-12-15 11:20 — P0/P1/P4, Landed, Not done, Result (same model, derived), Validation
-
-### Community 31 - "VRM JSON Parsing Helpers"
-Cohesion: 0.50
-Nodes (3): VivecraftAddon, Logger, loggerfactory
 
 ### Community 32 - "Celerant Config Screen"
 Cohesion: 0.83
@@ -431,13 +400,9 @@ Nodes (14): append_legacy_neoforge_implicit_templates(), FABRIC_GAMETEST_CLASSES
 Cohesion: 0.25
 Nodes (8): OneConfig VRM control center, Try a CC0 sample avatar Vita guide, docs/README.md player guide, Fabric quickstart with V control center, Multiplayer sharing requires Paper relay, NeoForge quickstart with /celerant vrm commands, Player troubleshooting guide, GitHub SEO action execution on 2026-12-05
 
-### Community 38 - "NeoForge Lifecycle Events"
-Cohesion: 0.19
-Nodes (9): clientplayernetworkevent, commands, fmlenvironment, IEventBus, LoggingOut, Mod, neoforge, VivecraftNeoForge (+1 more)
-
 ### Community 39 - "Minified JS Bundle C"
-Cohesion: 0.16
-Nodes (19): bt(), Ft(), Ht(), It(), k(), lookupMappingTag(), lookupScalarTag(), lookupSequenceTag() (+11 more)
+Cohesion: 0.17
+Nodes (17): bt(), ct(), gt(), It(), k(), lt(), Rt(), St() (+9 more)
 
 ### Community 40 - "Minified JS Bundle D"
 Cohesion: 0.17
@@ -488,12 +453,12 @@ Cohesion: 0.17
 Nodes (12): Data Generation (GatherDataEvent.Client/Server, createProvider, runClientData), Fabric Quick Patterns (ModInitializer, ResourceKey before construction in 26.x), Forge 1.20.1 Quick Patterns (FMLJavaModLoadingContext, RegistryObject), JSON Asset Templates (blockstate, models, item definition, loot table, recipe, language, tags), Minecraft Modding Skill, NeoForge Quick Patterns (26.x @Mod, DeferredRegister.Blocks), New Block/Item/Entity Checklists, Physical Client/Server vs Logical Sides (+4 more)
 
 ### Community 62 - "Minified JS Bundle I"
-Cohesion: 0.14
-Nodes (18): ai(), bi(), ci(), Fr(), gi(), ii(), li(), Mr() (+10 more)
-
-### Community 64 - "Minified JS Bundle J"
 Cohesion: 0.20
 Nodes (12): ai(), ci(), ii(), In(), kt(), li(), ln(), oi() (+4 more)
+
+### Community 64 - "Minified JS Bundle J"
+Cohesion: 0.14
+Nodes (18): ai(), bi(), ci(), Fr(), gi(), ii(), li(), Mr() (+10 more)
 
 ### Community 65 - "Resource Pack Validation"
 Cohesion: 0.53
@@ -699,6 +664,14 @@ Nodes (3): Celerant Brand Identity, Celerant Wordmark Icon, Handwritten Wordmark
 Cohesion: 0.67
 Nodes (3): Circular Character Portrait, Cyan Cube Badge, Modrinth Project Icon
 
+### Community 158 - "Toon Preflight Script"
+Cohesion: 0.21
+Nodes (18): json, add(), amass_corpus(), apply_noise(), bones_seed_corpus(), fk_corpus(), fk_frame(), gaussian_rotation() (+10 more)
+
+### Community 225 - "vector3f"
+Cohesion: 0.07
+Nodes (26): Device, Quaternionf, OneEuroFilter, Quaternionf, Test, Vector3f, Metrics, Motion (+18 more)
+
 ## Ambiguous Edges - Review These
 - `Hair UV Region` → `UV Atlas Layout`  [AMBIGUOUS]
   docs/examples/sendagaya-shino/sendagaya-toon-light-2.png · relation: conceptually_related_to
@@ -708,9 +681,9 @@ Nodes (3): Circular Character Portrait, Cyan Cube Badge, Modrinth Project Icon
   docs/examples/sendagaya-shino/sendagaya-toon-light-7.png · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **253 isolated node(s):** `validate-workflow-snippets.sh script`, `rcon-backup-warning.sh script`, `MCRCON_HOST`, `MCRCON_PORT`, `args` (+248 more)
+- **267 isolated node(s):** `validate-workflow-snippets.sh script`, `rcon-backup-warning.sh script`, `MCRCON_HOST`, `MCRCON_PORT`, `args` (+262 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **123 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **116 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -721,11 +694,11 @@ _Questions this graph is uniquely positioned to answer:_
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
 - **What is the exact relationship between `Four Corner UV Patches at Mid-Green Value` and `Central Face UV Island (mid-green, G approx 221)`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **Why does `TrackingController` connect `Minecraft Rendering Types` to `.register`, `.solve`, `Platform`, `.read`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
-- **Why does `Motion` connect `CI Build Workflow` to `Public API Interfaces`?**
-  _High betweenness centrality (0.003) - this node is a cross-community bridge._
-- **Why does `Skeleton` connect `.solve` to `Public API Interfaces`, `Minecraft Rendering Types`, `API Lifecycle and Spring State`?**
-  _High betweenness centrality (0.002) - this node is a cross-community bridge._
-- **What connects `validate-workflow-snippets.sh script`, `rcon-backup-warning.sh script`, `MCRCON_HOST` to the rest of the system?**
-  _253 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `TrackingController` connect `Minecraft Rendering Types` to `vector3f`, `.solve`, `Gson and Minecraft Types`?**
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
+- **Why does `Sample` connect `.solve` to `vector3f`, `Minecraft Rendering Types`, `API Lifecycle and Spring State`?**
+  _High betweenness centrality (0.010) - this node is a cross-community bridge._
+- **Why does `Devices` connect `.solve` to `vector3f`, `Minecraft Rendering Types`?**
+  _High betweenness centrality (0.006) - this node is a cross-community bridge._
+- **Are the 2 inferred relationships involving `Sample` (e.g. with `.deviceFilterReducesRotationNoise()` and `.frame()`) actually correct?**
+  _`Sample` has 2 INFERRED edges - model-reasoned connections that need verification._

@@ -65,13 +65,13 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1797942341.5846243,
-    "ast_hash": "655754e1ddc7b905e8de61d0564bcc68",
+    "mtime": 1797985523.6151347,
+    "ast_hash": "8e8632427abc11afdf8d07cd81e1619e",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797942341.5861294,
-    "ast_hash": "97d9d53b91bc81df71ab5c47412313d8",
+    "mtime": 1797985523.6151347,
+    "ast_hash": "73be5f960f8d258a71a8369a54b78b75",
     "semantic_hash": ""
   },
   ".agents/skills/minecraft-ci-release/scripts/validate-workflow-snippets.sh": {
@@ -355,8 +355,8 @@
     "semantic_hash": ""
   },
   "docs/README.md": {
-    "mtime": 1797942341.5926704,
-    "ast_hash": "0c51da6f7f4dd3af6a4d75fecc21185f",
+    "mtime": 1797985526.9972382,
+    "ast_hash": "1abede2b7bbd14a1b66d09f417207c1b",
     "semantic_hash": ""
   },
   "autoresearch/impl-261215-1120/handoff.json": {
@@ -390,8 +390,8 @@
     "semantic_hash": ""
   },
   "common/src/main/java/io/github/westernbear/celerant/vivecraft/TrackingController.java": {
-    "mtime": 1797942341.5886662,
-    "ast_hash": "b096619a9cfc80b9b545eca86279d1e4",
+    "mtime": 1797985454.6480055,
+    "ast_hash": "addb8a833974a302314032f49666e663",
     "semantic_hash": ""
   },
   "common/src/main/java/io/github/westernbear/celerant/vivecraft/VivecraftAddon.java": {
@@ -400,23 +400,23 @@
     "semantic_hash": ""
   },
   "common/src/main/java/io/github/westernbear/celerant/vivecraft/VivecraftCommands.java": {
-    "mtime": 1797942341.5896711,
-    "ast_hash": "643995af3ec2c2a98fdc6d9ce9cbb1c3",
+    "mtime": 1797985395.5061517,
+    "ast_hash": "7d07875e9cff8a301c3d203990a18412",
     "semantic_hash": ""
   },
   "common/src/main/java/io/github/westernbear/celerant/vivecraft/VivecraftTracking.java": {
-    "mtime": 1797942341.5896711,
-    "ast_hash": "5879fb4e9f369a7aabeabea8dd149b75",
+    "mtime": 1797944968.4429314,
+    "ast_hash": "7946c65dde9d4f24108b6a221c706d30",
     "semantic_hash": ""
   },
   "common/src/main/java/io/github/westernbear/celerant/vivecraft/VrFrame.java": {
-    "mtime": 1797942341.5896711,
-    "ast_hash": "603fa0d0fd2aa5365c9032f26c10f3bc",
+    "mtime": 1797944917.896855,
+    "ast_hash": "72aefaa8d8baa5b6b90073638bebbfa0",
     "semantic_hash": ""
   },
   "common/src/main/java/io/github/westernbear/celerant/vivecraft/VrSolver.java": {
-    "mtime": 1797942341.5906706,
-    "ast_hash": "0ce0d44f54fe5be795b496f0b62077c3",
+    "mtime": 1797985407.7653978,
+    "ast_hash": "696f719947973dff421739e320d77dc3",
     "semantic_hash": ""
   },
   "common/src/main/java/io/github/westernbear/celerant/vivecraft/mixin/MinecraftRenderMixin.java": {
@@ -430,8 +430,8 @@
     "semantic_hash": ""
   },
   "common/src/test/java/io/github/westernbear/celerant/vivecraft/VrMotionTest.java": {
-    "mtime": 1797942341.5916717,
-    "ast_hash": "a110a77a1ebb54dcebd9ef9a74667b59",
+    "mtime": 1797945018.4409122,
+    "ast_hash": "7433b6879c4aa7e214f743ea7a562d73",
     "semantic_hash": ""
   },
   "common/src/test/java/io/github/westernbear/celerant/vivecraft/VrTrackingTest.java": {
@@ -460,8 +460,8 @@
     "semantic_hash": ""
   },
   "scripts/vr_mocap_helper.py": {
-    "mtime": 1797942341.596674,
-    "ast_hash": "680cbda152f0119ebc07207d9ee5bbac",
+    "mtime": 1797985491.9506733,
+    "ast_hash": "2f6949279b8cb2384df076c927fa91a6",
     "semantic_hash": ""
   },
   "NOTICE.md": {
@@ -475,8 +475,53 @@
     "semantic_hash": ""
   },
   "docs/vr-mocap-research.md": {
-    "mtime": 1797942341.5926704,
-    "ast_hash": "e266d08cc994318227e2d2f543d103d0",
+    "mtime": 1797985523.617638,
+    "ast_hash": "fbcf313ca02e832d1f4a545c7d7260a7",
+    "semantic_hash": ""
+  },
+  "common/src/main/java/io/github/westernbear/celerant/vivecraft/OneEuroFilter.java": {
+    "mtime": 1797985441.352517,
+    "ast_hash": "4ba07bab6d51b599f04380aa76695d3c",
+    "semantic_hash": ""
+  },
+  "common/src/main/java/io/github/westernbear/celerant/vivecraft/OscCodec.java": {
+    "mtime": 1797985395.5061517,
+    "ast_hash": "35b0567d7f98c7afc898f478fa4be8bc",
+    "semantic_hash": ""
+  },
+  "common/src/main/java/io/github/westernbear/celerant/vivecraft/SidecarLink.java": {
+    "mtime": 1797944992.6162326,
+    "ast_hash": "4dfcb34579937bc83670df7f3c8c0ee0",
+    "semantic_hash": ""
+  },
+  "common/src/main/java/io/github/westernbear/celerant/vivecraft/VrGait.java": {
+    "mtime": 1797944933.740809,
+    "ast_hash": "d6306c101d0065312cb39a0e7c9d1f7d",
+    "semantic_hash": ""
+  },
+  "common/src/test/java/io/github/westernbear/celerant/vivecraft/OneEuroFilterTest.java": {
+    "mtime": 1797945026.4644258,
+    "ast_hash": "021cd894b5b8cbeb65a7af883fdc4b0b",
+    "semantic_hash": ""
+  },
+  "common/src/test/java/io/github/westernbear/celerant/vivecraft/OscCodecTest.java": {
+    "mtime": 1797945035.2883925,
+    "ast_hash": "d2ada04c1a732d760e200351c4d7fa47",
+    "semantic_hash": ""
+  },
+  "common/src/test/java/io/github/westernbear/celerant/vivecraft/VrGaitTest.java": {
+    "mtime": 1797945026.4644258,
+    "ast_hash": "309fe9f2e03a7edfbf7dbcbde389617a",
+    "semantic_hash": ""
+  },
+  "common/src/test/java/io/github/westernbear/celerant/vivecraft/VrReplayBenchTest.java": {
+    "mtime": 1797985441.57819,
+    "ast_hash": "ceef4c0e405d97cb8f0d53bca279ce54",
+    "semantic_hash": ""
+  },
+  "scripts/vr_replay_bench.py": {
+    "mtime": 1797985482.7771142,
+    "ast_hash": "286dc62ae989c9d5b96b912018a10ed0",
     "semantic_hash": ""
   }
 }
