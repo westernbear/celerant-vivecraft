@@ -17,21 +17,21 @@ Sendagaya Shino (VRoid Project sample, CC0 1.0) in Celerant. This is not a heads
 ## Requirements
 
 - Minecraft Java 26.3 and Java 25.
-- Celerant 1.6.0 or later for Fabric or NeoForge, with its dependencies.
-- Optional VR: Vivecraft 26.3-1.3.19 and Architectury API 22.1.7. Without Vivecraft the addon stays idle and Celerant behaves normally.
+- [Celerant](https://modrinth.com/mod/celerant) 1.6.0 or later for Fabric or NeoForge, with its dependencies.
+- Optional VR: [Vivecraft 26.3-1.3.19](https://github.com/Vivecraft/VivecraftMod/releases/tag/26.3-1.3.19) and [Architectury API 22.1.7](https://modrinth.com/mod/architectury-api). Without Vivecraft the addon stays idle and Celerant behaves normally.
 
 ### Fabric dependencies
 
-Install `Celerant-Vivecraft-Fabric-*.jar` alongside Celerant Fabric and:
+Install `Celerant-Vivecraft-Fabric-*.jar` alongside [Celerant](https://modrinth.com/mod/celerant) Fabric and:
 
-- Fabric API
-- Iris with Sodium
-- OneConfig
-- MCglTF Fabric 26.3-2.5.4 (westernbear/MCglTF release)
+- [Fabric API](https://modrinth.com/mod/fabric-api)
+- [Iris](https://modrinth.com/mod/iris) with [Sodium](https://modrinth.com/mod/sodium)
+- [OneConfig](https://modrinth.com/mod/oneconfig)
+- [MCglTF Fabric 26.3-2.5.4](https://github.com/westernbear/MCglTF/releases/tag/v26.3-2.5.4) (Celerant-compatible build)
 
 ### NeoForge dependencies
 
-Install `Celerant-Vivecraft-NeoForge-*.jar` alongside Celerant NeoForge and its dependencies. Iris and Sodium are optional and only needed for toon shading with a ShaderPack.
+Install `Celerant-Vivecraft-NeoForge-*.jar` alongside [Celerant](https://modrinth.com/mod/celerant) NeoForge and its dependencies. Iris and Sodium are optional and only needed for toon shading with a ShaderPack.
 
 ## Installation
 
