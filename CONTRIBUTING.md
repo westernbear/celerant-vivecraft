@@ -19,4 +19,12 @@ Pass `-PlocalCelerantApi=/path/to/celerant-api-26.3-1.6.0.jar` to use a local AP
 
 ## Release
 
-Only GitHub Releases are used. Bump `version` in `gradle.properties`, pass CI on the default branch, then push a matching `v<version>` tag (or dispatch the Release workflow). The workflow builds both loader JARs, writes `SHA256SUMS.txt`, and creates the GitHub Release. Never upload these binaries to upstream marketplace projects.
+Only GitHub Releases are used for the mod JARs. Bump `version` in `gradle.properties`, pass CI on the default branch, then push a matching `v<version>` tag (or dispatch the Release workflow). The workflow builds both loader JARs, writes `SHA256SUMS.txt`, and creates the GitHub Release.
+
+To publish the built JARs to Modrinth and CurseForge, put `MODRINTH_API_TOKEN` and `CURSEFORGE_API_TOKEN` in `.env` and run:
+
+```bash
+python scripts/upload_stores.py
+```
+
+The script uploads `Celerant-Vivecraft-Fabric-<version>.jar` and `Celerant-Vivecraft-NeoForge-<version>.jar` from `build/libs` (downloaded from the GitHub Release or built locally) with Celerant as a required dependency, the 1.5.0 changelog, and Minecraft 26.3 / Java 25 metadata. New CurseForge files stay in moderation until approved. Never upload these binaries to upstream marketplace projects.
