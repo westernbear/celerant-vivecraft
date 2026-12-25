@@ -1,10 +1,18 @@
 Vivecraft full-body tracking addon for Celerant VRM: move your Minecraft VRM avatar with your Vivecraft headset, controllers and body trackers.
 
-**This is an addon for Celerant.** It requires Celerant 1.6.0 or later for your loader and does not bundle or replace Celerant. Toon shading, emotes, VMC/OSC mocap input, blueprints and the virtual camera come from Celerant itself.
+**This is an addon for Celerant.** It requires Celerant 1.6.0 or later for your loader, is tested with 1.7.0, and does not bundle or replace Celerant. Toon shading, emotes, VMC/OSC mocap input, blueprints and the virtual camera come from Celerant itself.
 
-![Sendagaya Shino in Minecraft with BSL 10.1.9 and Celerant toon shading](https://raw.githubusercontent.com/westernbear/celerant/main/docs/images/example-shino-bsl.png)
+![An avatar waves and cheers, driven by three and by ten tracked points](https://raw.githubusercontent.com/westernbear/celerant-vivecraft/main/docs/images/tracking.webp)
 
-Sendagaya Shino (VRoid Project sample, CC0 1.0) in Celerant. This is not a headset-tracking screenshot.
+Left: a headset and two controllers. Right: waist, elbows, knees, and feet as well. The blue dots are the tracked points, and the solver of this addon finds the rest of the body.
+
+*The points in this clip are simulated. They come from a generated motion, not from a headset. Avatar: Sendagaya Shino, VRoid Project sample, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).*
+
+![A default Minecraft player turns into a VRM avatar](https://raw.githubusercontent.com/westernbear/celerant/feat/minecraft-26.3/docs/images/hero.webp)
+
+![The same avatar with BSL alone and in the three toon styles of Celerant](https://raw.githubusercontent.com/westernbear/celerant/feat/minecraft-26.3/docs/images/styles.webp)
+
+*Your avatar and its look come from Celerant. [More pictures](https://github.com/westernbear/celerant#readme)*
 
 ## What it does
 

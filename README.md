@@ -9,11 +9,19 @@
 
 Move your [Celerant](https://github.com/westernbear/celerant) VRM avatar with your Vivecraft headset and controllers. Add trackers for the waist and feet, or also elbows and knees.
 
-**Celerant Vivecraft is an addon for Celerant.** It requires Celerant 1.6.0 or later on Fabric or NeoForge and does not bundle or replace it. Toon shading, emotes, VMC/OSC mocap input, blueprints, and the virtual camera come from Celerant itself.
+**Celerant Vivecraft is an addon for Celerant.** It requires Celerant 1.6.0 or later on Fabric or NeoForge, is tested with 1.7.0, and does not bundle or replace it. Toon shading, emotes, VMC/OSC mocap input, blueprints, and the virtual camera come from Celerant itself.
 
-![Sendagaya Shino in Minecraft with BSL 10.1.9 and Celerant toon shading](https://raw.githubusercontent.com/westernbear/celerant/main/docs/images/example-shino-bsl.png)
+![An avatar waves and cheers, driven by three and by ten tracked points](docs/images/tracking.webp)
 
-*CC0 Sendagaya Shino in the Celerant gallery, shown for VRM compatibility. This is not a headset-tracking screenshot. [Credits](https://github.com/westernbear/celerant/blob/main/docs/images/README.md).*
+Left: a headset and two controllers. Right: waist, elbows, knees, and feet as well. The blue dots are the tracked points, and the solver of this addon finds the rest of the body.
+
+*The points in this clip are simulated. They come from a generated motion, not from a headset. Avatar: Sendagaya Shino, VRoid Project sample, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).*
+
+![A default Minecraft player turns into a VRM avatar](https://raw.githubusercontent.com/westernbear/celerant/feat/minecraft-26.3/docs/images/hero.webp)
+
+![The same avatar with BSL alone and in the three toon styles of Celerant](https://raw.githubusercontent.com/westernbear/celerant/feat/minecraft-26.3/docs/images/styles.webp)
+
+*Your avatar and its look come from Celerant. [More pictures](https://github.com/westernbear/celerant#readme)*
 
 ## Contents
 
